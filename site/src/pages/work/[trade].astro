@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import WorkGallery from "../../components/WorkGallery.astro";
+import ConcretePanorama360 from "../../components/ConcretePanorama360.astro";
+import Container from "../../components/Container.astro";
+import Section from "../../components/Section.astro";
+import { TRADES, getTrade } from "../../data/trades";
+import { listAlbumMedia, type SmugMugMedia } from "../../lib/smugmug";
+
+/* Rendered on request and edge-cached for an hour (see work/index.astro). */
+export const prerender = false;
+
+const trade = getTrade(Astro.params.trade ?? "");
+if (!trade) return new Response(null, { status: 404 });
+
+if (Astro.cache.enabled) Astro.cache.set({ maxAge: 3600, swr: 86400, tags: ["smugmug", `work-${trade.slug}`] });
+
+let media: SmugMugMedia[] = [];
+let failed = false;
+try {
+  media = await listAlbumMedia({ albumKey: trade.albumKey, count: 120, media: "all" });
+  // Videos first, then photos
+  media.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "video" ? -1 : 1));
+} catch (err) {
+  console.error(`Work/${trade.slug}: SmugMug load failed`, err);
+  failed = true;
+  // Retry soon instead of caching the error page for an hour.
+  if (Astro.cache.enabled) Astro.cache.set({ maxAge: 60, swr: 0 });
+}
+
+const index = TRADES.findIndex((t) => t.slug === trade.slug);
+const next = TRADES[(index + 1) % TRADES.length];
+---
+<BaseLayout title={`${trade.label} — Construction Photo & Video`} description={trade.summary}>
+  <PageHero eyebrow={`Work · ${String(index + 1).padStart(2, "0")}`} title={trade.label} intro={trade.summary} />
+
+  {trade.panorama && (
+    <Section class="pb-0 sm:pb-0">
+      <ConcretePanorama360 panoramaPath={trade.panorama} />
+    </Section>
+  )}
+
+  <Section>
+    {media.length > 0 ? (
+      <WorkGallery media={media} />
+    ) : (
+      <div class="border border-line bg-ink-raised p-10 text-center">
+        <p class="text-bone">{failed ? "The gallery is temporarily unavailable." : "New photos from this trade are on the way."}</p>
+        <p class="mt-2 text-sm text-muted">
+          Want to see more? <a href="/contact" class="text-brand-bright underline underline-offset-4">Ask for the full project set.</a>
+        </p>
+      </div>
+    )}
+  </Section>
+
+  <Container class="pb-20">
+    <a href={`/work/${next.slug}`} class="group flex items-baseline justify-between border-t border-line pt-8">
+      <span class="label text-subtle">Next trade</span>
+      <span class="font-display text-2xl font-bold uppercase text-bone group-hover:text-brand-bright sm:text-4xl">{next.label} →</span>
+    </a>
+  </Container>
+
+  <CtaBand />
+</BaseLayout>

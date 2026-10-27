@@ -1,0 +1,101 @@
+---
+import { GRADES, MEDIA } from "../data/media";
+
+/**
+ * Renders a photo or video from the media manifest, or — while `src` is
+ * empty — a labelled placeholder showing what to shoot and how to grade it.
+ */
+type Props = {
+  /** Key in src/data/media.ts (named `name` because `slot` is reserved in Astro). */
+  name: string;
+  class?: string;
+  /** Fill the parent instead of using the slot's aspect ratio. */
+  fill?: boolean;
+  /** Load immediately (above the fold). */
+  priority?: boolean;
+  /** Hide the placeholder notes (e.g. tiny thumbnails). */
+  compact?: boolean;
+  /** Placeholder shows only the grid — for backgrounds that render their own note. */
+  bare?: boolean;
+};
+
+const { name: slot, class: className = "", fill = false, priority = false, compact = false, bare = false } = Astro.props as Props;
+const media = MEDIA[slot];
+if (!media) throw new Error(`MediaFrame: unknown slot "${slot}" — add it to src/data/media.ts`);
+
+const shape = fill ? "absolute inset-0 h-full w-full" : "relative w-full";
+const style = fill ? undefined : `aspect-ratio: ${media.aspect}`;
+const grade = GRADES[media.grade];
+---
+{media.src && media.type === "video" ? (
+  <div class={`${shape} overflow-hidden bg-ink-raised ${className}`} style={style}>
+    <video
+      class="absolute inset-0 h-full w-full object-cover"
+      poster={media.poster}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label={media.alt}
+      data-autoplay-motion
+    >
+      {media.srcMobile && <source src={media.srcMobile} type="video/mp4" media="(max-width: 767px)" />}
+      <source src={media.src} type="video/mp4" />
+    </video>
+  </div>
+) : media.src ? (
+  <div class={`${shape} overflow-hidden bg-ink-raised ${className}`} style={style}>
+    <img
+      src={media.src}
+      srcset={media.srcset}
+      sizes={media.srcset ? (fill ? "100vw" : "(max-width: 768px) 100vw, 50vw") : undefined}
+      alt={media.alt}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+  </div>
+) : (
+  <div
+    class={`${shape} survey slot-hatch overflow-hidden ${className}`}
+    style={style}
+    role="img"
+    aria-label={`Placeholder: ${media.alt}`}
+  >
+    {!bare && <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"></div>}
+    {!bare && (
+      <div class="absolute left-4 top-4 flex items-center gap-2">
+        <span class={`label rounded-sm px-1.5 py-0.5 text-[10px] ${media.type === "video" ? "bg-brand text-white" : "bg-bone text-ink"}`}>
+          {media.type === "video" ? "▶ Video" : "Photo"}
+        </span>
+        <span class="label text-[10px] text-subtle">{media.aspect.replace(/\s/g, "")}</span>
+      </div>
+    )}
+    {!compact && !bare && (
+      <div class="absolute inset-x-4 bottom-4 space-y-2">
+        <p class="max-w-md text-[13px] leading-snug text-bone/90">{media.shot}</p>
+        <div class="flex items-center gap-2">
+          <span class="flex">
+            {grade.swatches.map((hex) => (
+              <span class="h-3 w-3 border border-black/40 first:rounded-l-sm last:rounded-r-sm" style={`background: ${hex}`} title={hex}></span>
+            ))}
+          </span>
+          <span class="label text-[10px] text-subtle">{grade.name} · {slot}</span>
+        </div>
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  // Respect "reduce motion": stop looping background videos and leave the poster.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLVideoElement>("video[data-autoplay-motion]").forEach((v) => {
+      v.removeAttribute("autoplay");
+      v.pause();
+      v.preload = "none";
+    });
+  }
+</script>

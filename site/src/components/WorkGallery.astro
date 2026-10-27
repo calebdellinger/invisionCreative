@@ -1,0 +1,38 @@
+---
+import type { SmugMugMedia } from "../lib/smugmug";
+
+/** Server-rendered masonry of SmugMug photos and videos, served from SmugMug's CDN. */
+const { media } = Astro.props as { media: SmugMugMedia[] };
+const SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px";
+---
+<div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+  {media.map((item, i) => (
+    <figure class="mb-4 break-inside-avoid overflow-hidden border border-line bg-ink-raised">
+      {item.kind === "video" && item.videoUrl ? (
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster={item.src}
+          class="block w-full"
+          style={`aspect-ratio: ${item.width} / ${item.height}`}
+        >
+          <source src={item.videoUrl} type="video/mp4" />
+        </video>
+      ) : item.src ? (
+        <img
+          src={item.src}
+          srcset={item.srcset}
+          sizes={item.srcset ? SIZES : undefined}
+          alt={item.alt}
+          width={item.width}
+          height={item.height}
+          loading={i < 3 ? "eager" : "lazy"}
+          decoding="async"
+          class="block h-auto w-full"
+        />
+      ) : null}
+      {item.caption && <figcaption class="px-4 py-3 text-xs text-muted">{item.caption}</figcaption>}
+    </figure>
+  ))}
+</div>

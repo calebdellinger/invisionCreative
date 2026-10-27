@@ -1,0 +1,85 @@
+---
+/** Interactive 360° panorama (Photo Sphere Viewer). Its JS loads only on pages that use it. */
+const { panoramaPath } = Astro.props as { panoramaPath: string };
+---
+<section aria-label="360 degree concrete job site panorama">
+  <p class="label text-brand-bright">360° field view</p>
+  <h2 class="font-display mt-3 text-2xl font-bold uppercase text-bone sm:text-3xl">On the pour — before the slab</h2>
+  <p class="mt-2 text-sm text-muted">Drag to look around.</p>
+  <div class="survey mt-8 overflow-hidden border border-line bg-ink-raised">
+    <div
+      data-panorama={panoramaPath}
+      class="h-[min(58vh,520px)] w-full min-h-[280px] [touch-action:none] sm:h-[min(62vh,600px)]"
+      role="application"
+      aria-label="360 degree photo viewer"
+    ></div>
+  </div>
+  <p class="mt-4 text-sm text-red-300/90" role="alert" data-panorama-error hidden></p>
+</section>
+
+<script>
+  import { CONSTANTS, EquirectangularAdapter, Viewer } from "@photo-sphere-viewer/core";
+  import "@photo-sphere-viewer/core/index.css";
+
+  /** Photo Sphere Viewer needs non-zero container dimensions before init. */
+  function waitForSize(el: HTMLElement, timeoutMs = 2000): Promise<void> {
+    return new Promise((resolve) => {
+      if (el.clientWidth >= 32 && el.clientHeight >= 32) return resolve();
+      const done = () => {
+        clearTimeout(t);
+        ro.disconnect();
+        resolve();
+      };
+      const ro = new ResizeObserver(() => {
+        if (el.clientWidth >= 32 && el.clientHeight >= 32) done();
+      });
+      ro.observe(el);
+      const t = window.setTimeout(done, timeoutMs);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-panorama]").forEach(async (container) => {
+    const errorEl = container.closest("section")?.querySelector<HTMLElement>("[data-panorama-error]");
+    const fail = (msg: string) => {
+      if (errorEl) {
+        errorEl.textContent = msg;
+        errorEl.hidden = false;
+      }
+    };
+
+    await waitForSize(container);
+    try {
+      const res = await fetch(new URL(container.dataset.panorama!, window.location.origin), { credentials: "same-origin" });
+      if (!res.ok) return fail(`Could not load image (${res.status}).`);
+      const blob = await res.blob();
+      if (blob.type && !blob.type.startsWith("image/") && blob.type !== "application/octet-stream") {
+        return fail("Panorama response was not an image.");
+      }
+
+      const viewer = new Viewer({
+        container,
+        adapter: EquirectangularAdapter,
+        panorama: URL.createObjectURL(blob),
+        loadingTxt: "Loading 360°…",
+        navbar: false,
+        mousewheel: false,
+        mousewheelCtrlKey: false,
+        touchmoveTwoFingers: false,
+        keyboard: "always",
+        keyboardActions: {
+          "Ctrl+Plus": CONSTANTS.ACTIONS.ZOOM_IN,
+          "Ctrl+Minus": CONSTANTS.ACTIONS.ZOOM_OUT,
+          "Ctrl+=": CONSTANTS.ACTIONS.ZOOM_IN,
+        },
+        defaultZoomLvl: 35,
+        minFov: 25,
+        maxFov: 90,
+        canvasBackground: "#0b0b0a",
+      });
+      viewer.addEventListener("panorama-error", () => fail("Could not decode or display this panorama (size or GPU limits)."));
+      viewer.addEventListener("panorama-loaded", () => viewer.autoSize());
+    } catch (err) {
+      fail(err instanceof Error ? err.message : "Failed to load panorama.");
+    }
+  });
+</script>

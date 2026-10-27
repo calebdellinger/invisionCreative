@@ -1,0 +1,144 @@
+---
+/**
+ * Project inquiry form → /api/contact (Cloudflare Worker) → email to your inbox.
+ * Spam protection: Cloudflare Turnstile + a hidden honeypot field.
+ * Works with JavaScript (inline success/error states) and degrades to a normal
+ * form POST with redirect pages if scripts fail.
+ */
+const SERVICES = ["Photography", "Video", "Drone & 3D scanning", "AI integrations", "Social add-on"];
+const TIMELINES = ["Within 2 weeks", "This month", "1–3 months", "Just planning"];
+const BUDGETS = ["Under $2,500", "$2,500–$7,500", "$7,500–$20,000", "$20,000+", "Not sure yet"];
+
+// Public site key (safe to expose). Falls back to Cloudflare's always-pass test key.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+
+const field =
+  "mt-2 w-full rounded-sm border border-line bg-ink-high px-4 py-3 text-bone placeholder:text-subtle focus:border-brand focus:outline-none";
+const labelCls = "label text-[11px] text-muted";
+---
+<div data-contact>
+  <div data-contact-success hidden class="border border-brand/50 bg-ink-raised p-10" role="status" tabindex="-1">
+    <p class="label text-brand-bright">Received</p>
+    <p class="font-display mt-4 text-3xl font-bold uppercase text-bone">Thanks — we’re on it.</p>
+    <p class="mt-4 text-muted">You’ll hear back within one business day with next steps and a few questions about the site.</p>
+  </div>
+
+  <form method="post" action="/api/contact" class="space-y-6 border border-line bg-ink-raised p-6 sm:p-10" data-contact-form>
+    <p class="hidden" aria-hidden="true">
+      <label>Don’t fill this out: <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+      <label class="block">
+        <span class={labelCls}>Name *</span>
+        <input name="name" required maxlength="120" autocomplete="name" class={field} />
+      </label>
+      <label class="block">
+        <span class={labelCls}>Company</span>
+        <input name="company" maxlength="160" autocomplete="organization" class={field} />
+      </label>
+      <label class="block">
+        <span class={labelCls}>Email *</span>
+        <input name="email" type="email" required maxlength="254" autocomplete="email" class={field} />
+      </label>
+      <label class="block">
+        <span class={labelCls}>Phone</span>
+        <input name="phone" type="tel" maxlength="40" autocomplete="tel" class={field} />
+      </label>
+    </div>
+
+    <fieldset>
+      <legend class={labelCls}>What do you need?</legend>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {SERVICES.map((s) => (
+          <label class="cursor-pointer">
+            <input type="checkbox" name="services" value={s} class="peer sr-only" />
+            <span class="inline-block rounded-sm border border-line px-3.5 py-2 text-sm text-muted transition-colors peer-checked:border-brand peer-checked:bg-brand/15 peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-brand-bright">
+              {s}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+      <label class="block">
+        <span class={labelCls}>Timeline</span>
+        <select name="timeline" class={field}>
+          <option value="" selected disabled>Select…</option>
+          {TIMELINES.map((t) => <option>{t}</option>)}
+        </select>
+      </label>
+      <label class="block">
+        <span class={labelCls}>Budget</span>
+        <select name="budget" class={field}>
+          <option value="" selected disabled>Select…</option>
+          {BUDGETS.map((b) => <option>{b}</option>)}
+        </select>
+      </label>
+    </div>
+
+    <label class="block">
+      <span class={labelCls}>Project & location</span>
+      <textarea name="message" rows="5" maxlength="5000" placeholder="What are you building, where, and what phase is it in?" class={field}></textarea>
+    </label>
+
+    <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" data-size="flexible"></div>
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <button
+        type="submit"
+        class="rounded-sm bg-brand px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand-bright disabled:opacity-60"
+        data-contact-submit
+      >Send inquiry</button>
+      <p class="text-sm text-red-300" role="alert" data-contact-error hidden></p>
+    </div>
+  </form>
+</div>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-contact]");
+  const form = root?.querySelector<HTMLFormElement>("[data-contact-form]");
+  const submit = root?.querySelector<HTMLButtonElement>("[data-contact-submit]");
+  const errorEl = root?.querySelector<HTMLElement>("[data-contact-error]");
+  const success = root?.querySelector<HTMLElement>("[data-contact-success]");
+
+  type TurnstileApi = { reset: (el?: Element) => void };
+  const turnstile = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+
+  function showError(message: string) {
+    if (!errorEl) return;
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!submit || !errorEl || !success) return;
+    errorEl.hidden = true;
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong.");
+      form.reset();
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    } catch (err) {
+      showError(`${err instanceof Error ? err.message : "Something went wrong."} You can also email us directly.`);
+      turnstile()?.reset(form.querySelector(".cf-turnstile") ?? undefined);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Send inquiry";
+    }
+  });
+</script>

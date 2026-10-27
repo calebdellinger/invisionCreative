@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import FeatureGrid from "../../components/FeatureGrid.astro";
+import MediaFrame from "../../components/MediaFrame.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import Faq from "../../components/Faq.astro";
+import Section from "../../components/Section.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+
+const SETS = [
+  { title: "Progress sets", body: "Repeatable angles at each phase, dated and organized — for owner updates, draws and closeout.", meta: "Recurring" },
+  { title: "Crew & culture", body: "Natural portraits and action shots of your people. The images that make recruiting posts work.", meta: "Recruiting" },
+  { title: "Equipment & fleet", body: "Machines shot like the investment they are — for your site, trailers, trucks and trade shows.", meta: "Brand" },
+  { title: "Aerials", body: "Licensed drone stills showing scale, layout and access — the single most-used image in a bid.", meta: "Drone" },
+  { title: "Finished work", body: "Clean, client-ready portfolio images of completed projects, ready for proposals and awards.", meta: "Portfolio" },
+  { title: "Detail & craft", body: "Rebar, forms, finishes, connections — close-ups that prove quality to people who know what to look for.", meta: "Proof" },
+];
+
+const FAQ = [
+  {
+    q: "How many photos do we get from a shoot?",
+    a: "A typical half-day produces 40–80 finished, colour-graded images. We agree the shot list up front, so you get the coverage you need rather than a dump of near-duplicates.",
+  },
+  {
+    q: "Can you work around our crews and safety plan?",
+    a: "Yes. We schedule around your crews, attend your site orientation and wear the PPE your site requires. We shoot the work as it happens — we never ask crews to stop for us.",
+  },
+  {
+    q: "Who owns the photos?",
+    a: "You receive a broad commercial licence to use the images for marketing, proposals, recruiting and internal records. Details are in your quote.",
+  },
+  {
+    q: "How fast is delivery?",
+    a: "Standard turnaround is about a week. Rush delivery is available when you need images for a bid deadline.",
+  },
+  {
+    q: "Do you shoot recurring progress?",
+    a: "Yes — monthly or per-phase visits from the same positions, so every set lines up for before/after comparisons and owner reports.",
+  },
+];
+
+const GRID = [
+  "photo.grid.progress",
+  "photo.grid.crew",
+  "photo.grid.detail",
+  "photo.grid.equipment",
+  "photo.grid.aerial",
+  "photo.grid.finished",
+];
+---
+<BaseLayout
+  title="Construction Photography"
+  description="Construction photography for contractors: progress sets, crew and equipment photos, aerials and finished-project portfolios for bids, recruiting and owner updates."
+>
+  <PageHero
+    eyebrow="Construction photography"
+    title={["Photos that", "win bids."]}
+    intro="Real photos of your real work beat renderings and stock every time. We capture progress, people, equipment and finished projects — graded consistently, delivered fast."
+  >
+    <ButtonLink href="/contact" slot="actions">Book a shoot</ButtonLink>
+    <ButtonLink href="/work" variant="ghost" slot="actions">See the work</ButtonLink>
+    <div slot="media"><MediaFrame name="photo.hero" priority /></div>
+  </PageHero>
+
+  <Section>
+    <SectionHeading eyebrow="What we shoot" title="Six sets, one visit." intro="Most clients book a combination. We build the shot list around where the images will be used." />
+    <FeatureGrid items={SETS} />
+  </Section>
+
+  <Section class="border-t border-line">
+    <SectionHeading eyebrow="Gallery" title="On every phase." />
+    <div class="mt-14 columns-1 gap-4 sm:columns-2 lg:columns-3">
+      {GRID.map((slot) => (
+        <div class="mb-4 break-inside-avoid"><MediaFrame name={slot} /></div>
+      ))}
+    </div>
+  </Section>
+
+  <Faq items={FAQ} />
+  <CtaBand />
+</BaseLayout>

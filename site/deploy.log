@@ -1,0 +1,84 @@
+
+ ⛅️ wrangler 4.152.0
+────────────────────
+Using redirected Wrangler configuration.
+ - Configuration being used: "dist\server\wrangler.json"
+ - Original user's configuration: "wrangler.jsonc"
+ - Deploy configuration file: ".wrangler\deploy\config.json"
+Attaching additional modules:
+┌───────────────────────────────────────────────────────────┬──────┬────────────┐
+│ Name                                                      │ Type │ Size       │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/compiler_7YwK2o_6.mjs                              │ esm  │ 271.26 KiB │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/concrete_DKg1CiQy.mjs                              │ esm  │ 1.32 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/contact_COypG-xs.mjs                               │ esm  │ 4.00 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/errors_B2RrX71-.mjs                                │ esm  │ 40.57 KiB  │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/image-passthrough-endpoint_Vsv3ePVN.mjs            │ esm  │ 2.19 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/index_DyslgM13.mjs                                 │ esm  │ 5.25 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/noop-entrypoint_Cx5UkKLo.mjs                       │ esm  │ 0.13 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/noop_C0stnC-z.mjs                                  │ esm  │ 0.68 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/rolldown-runtime_COXxpbMV.mjs                      │ esm  │ 0.39 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/service_35ih0LXD.mjs                               │ esm  │ 54.46 KiB  │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/smugmug_CeofA2Vn.mjs                               │ esm  │ 38.53 KiB  │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/_astro_assets_Br7IKxzq.mjs                         │ esm  │ 47.08 KiB  │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/_trade__BRCH7dtV.mjs                               │ esm  │ 4.83 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/_virtual_astro_cache-provider_CvaFRInL.mjs         │ esm  │ 3.99 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/_virtual_astro_server-island-manifest_CddHi3Kr.mjs │ esm  │ 0.25 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ chunks/_virtual_astro_session-driver_CPZhEqd2.mjs         │ esm  │ 0.20 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ virtual_astro_middleware.mjs                              │ esm  │ 0.13 KiB   │
+├───────────────────────────────────────────────────────────┼──────┼────────────┤
+│ Total (17 modules)                                        │      │ 475.26 KiB │
+└───────────────────────────────────────────────────────────┴──────┴────────────┘
+🌀 Building list of assets...
+✨ Read 53 files from the assets directory X:\invisionCreative\site\dist\client
+🌀 Starting asset upload...
+🌀 Found 14 new or modified static assets to upload. Proceeding with upload...
++ /about.html
++ /contact.html
++ /services/3d-scanning.html
++ /services/photography.html
++ /media/hero-1280.mp4
++ /services/3d-scanning/photogrammetry.html
++ /services/3d-scanning/gaussian-splatting.html
++ /services/videography.html
++ /index.html
++ /media/hero-1920.mp4
++ /services/social-media.html
++ /services/ai-integrations.html
++ /services.html
++ /media/hero-poster.jpg
+Uploaded 4 of 14 assets
+Uploaded 9 of 14 assets
+Uploaded 14 of 14 assets
+✨ Success! Uploaded 14 files (26 already uploaded) (4.59 sec)
+
+Total Upload: 742.56 KiB / gzip: 196.12 KiB
+Worker Startup Time: 18 ms
+Your Worker has access to the following bindings:
+Binding                                                         Resource                  
+env.CONTACT_EMAIL (invisioncreative.io@gmail.com)               Send Email                
+env.ASSETS                                                      Assets                    
+env.CONTACT_FROM_ADDRESS ("website@invisioncreative.io")        Environment Variable      
+env.CONTACT_TO_ADDRESS ("invisioncreative.io@gmail.com")        Environment Variable      
+
+Uploaded invision-creative (8.77 sec)
+Deployed invision-creative triggers (1.40 sec)
+  preview.invisioncreative.io (custom domain)
+Current Version ID: a68774dc-9433-421b-ba5e-bd6c3ef6b2fa
+EXIT 0 

@@ -1,0 +1,7 @@
+---
+const { class: className = "" } = Astro.props as { class?: string };
+---
+<p class={`label flex items-center gap-3 text-brand-bright ${className}`}>
+  <span class="h-px w-6 bg-brand" aria-hidden="true"></span>
+  <slot />
+</p>

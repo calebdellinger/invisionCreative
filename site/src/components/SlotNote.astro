@@ -1,0 +1,20 @@
+---
+import { GRADES, MEDIA } from "../data/media";
+
+/** Small note shown over full-bleed backgrounds while their media slot is empty. */
+const { name: slot, class: className = "" } = Astro.props as { name: string; class?: string };
+const media = MEDIA[slot];
+const grade = media && !media.src ? GRADES[media.grade] : undefined;
+---
+{media && grade && (
+  <div class={`max-w-xs border border-line bg-ink/80 p-3 text-xs text-muted backdrop-blur ${className}`}>
+    <p class="label mb-1 text-brand-bright">{media.type === "video" ? "▶ Video" : "Photo"} slot · {slot}</p>
+    {media.shot}
+    <span class="mt-2 flex items-center gap-2">
+      <span class="flex">
+        {grade.swatches.map((hex) => <span class="h-2.5 w-2.5" style={`background: ${hex}`}></span>)}
+      </span>
+      <span class="label text-[10px] text-subtle">{grade.name}</span>
+    </span>
+  </div>
+)}

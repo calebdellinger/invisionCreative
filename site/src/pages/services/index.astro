@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import MediaFrame from "../../components/MediaFrame.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import Arrow from "../../components/Arrow.astro";
+import Section from "../../components/Section.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { SERVICES } from "../../data/site";
+
+const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for your trade", "Scheduled posting", "Monthly recap of what worked"];
+---
+<BaseLayout
+  title="Services"
+  description="Construction photography, video, drone & 3D scanning and AI integrations — booked together, shot in one visit, delivered to one private gallery."
+>
+  <PageHero
+    eyebrow="Services"
+    title={["Built for the", "jobsite."]}
+    intro="Four services that work better together. Book one, or plan a shoot day that covers your bids, recruiting and owner updates in a single visit."
+  >
+    <ButtonLink href="/contact" slot="actions">Book a site visit</ButtonLink>
+  </PageHero>
+
+  <Section>
+    <div class="space-y-24">
+      {SERVICES.map((s, i) => (
+        <article class="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <div class={`mx-auto w-full max-w-md ${i % 2 ? "lg:order-last" : ""}`}>
+            <MediaFrame name={s.mediaSlot} />
+          </div>
+          <div>
+            <p class="label text-subtle">{String(i + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")}</p>
+            <h2 class="font-display mt-4 text-[clamp(2rem,4vw,3.25rem)] font-extrabold uppercase leading-[0.95] text-bone">{s.title}</h2>
+            <p class="mt-5 text-lg leading-relaxed text-muted">{s.blurb}</p>
+            <ButtonLink href={s.href} variant="ghost" class="mt-8">Explore {s.title.toLowerCase()} <Arrow /></ButtonLink>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section class="border-t border-line bg-ink-raised">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <SectionHeading
+          eyebrow="Add-on · Social media"
+          title="Social, only with a shoot."
+          intro="Yes, we handle social — posting, captions and vertical edits — but only bundled with a photo or video package. We don’t sell standalone social management. The feed is only as good as the footage behind it, so we start there."
+        />
+        <ul class="mt-8 grid gap-3 text-bone sm:grid-cols-2">
+          {SOCIAL_POINTS.map((t) => (
+            <li class="flex items-start gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>{t}</li>
+          ))}
+        </ul>
+        <a href="/services/social-media" class="label mt-8 inline-flex items-center gap-2 text-brand-bright">How the add-on works <Arrow /></a>
+      </div>
+      <div class="mx-auto w-full max-w-[280px] lg:col-span-5">
+        <MediaFrame name="services.social" />
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactForm from "../components/ContactForm.astro";
+import MediaFrame from "../components/MediaFrame.astro";
+import Container from "../components/Container.astro";
+import { PROCESS, SITE } from "../data/site";
+---
+<BaseLayout title="Contact" description="Book a site visit or request a quote for construction photography, video, drone and 3D scanning.">
+  <PageHero
+    eyebrow="Contact"
+    title={["Book a", "site visit."]}
+    intro="Tell us about the project. We’ll reply within one business day with a shot list, questions about access and safety, and a quote."
+  />
+
+  <Container class="py-16 sm:py-24">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <ContactForm />
+      </div>
+      <aside class="space-y-10 lg:col-span-4 lg:col-start-9">
+        <MediaFrame name="contact.side" />
+        <div>
+          <p class="label text-subtle">Prefer email?</p>
+          <a href={`mailto:${SITE.email}`} class="mt-2 inline-block text-lg text-bone underline decoration-brand underline-offset-4 hover:text-brand-bright">{SITE.email}</a>
+          {SITE.phone && <p class="mt-2 text-muted">{SITE.phone}</p>}
+        </div>
+        <div>
+          <p class="label text-subtle">What happens next</p>
+          <ol class="mt-4 space-y-4">
+            {PROCESS.map((p) => (
+              <li class="flex gap-4">
+                <span class="label pt-0.5 text-brand-bright">{p.step}</span>
+                <span class="text-sm text-muted"><span class="font-medium text-bone">{p.title}.</span> {p.body}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </Container>
+</BaseLayout>

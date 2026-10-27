@@ -1,0 +1,15 @@
+# Old URLs from earlier versions of the site (permanent redirects).
+# Exact paths first, then splat rules (Cloudflare matches faster this way).
+/showroom                                 /work                          301
+/services/dirt-work                       /work/dirt-work                301
+/services/concrete                        /work/concrete                 301
+/services/demo                            /work/demo                     301
+/services/roofing                         /work/roofing                  301
+/services/branding                        /services                      301
+/pricing                                  /contact                       301
+/services/ai-integrations/architecture    /services/ai-integrations      301
+/internal                                 /                              301
+
+/showroom/:trade                          /work/:trade                   301
+/services/social-media/*                  /services/social-media         301
+/internal/*                               /                              301

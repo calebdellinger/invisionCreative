@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import WorkGallery from "../../components/WorkGallery.astro";
+import MediaFrame from "../../components/MediaFrame.astro";
+import Section from "../../components/Section.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { PORTFOLIO_ALBUM_KEY, TRADES } from "../../data/trades";
+import { listAlbumMedia, type SmugMugMedia } from "../../lib/smugmug";
+
+/*
+ * Rendered on request (not at build) so the portfolio follows SmugMug.
+ * Cloudflare caches the finished page for an hour; after that a visitor
+ * gets the cached copy while a fresh one is built in the background.
+ */
+export const prerender = false;
+if (Astro.cache.enabled) Astro.cache.set({ maxAge: 3600, swr: 86400, tags: ["smugmug", "work"] });
+
+let failures = 0;
+async function load(albumKey: string, count: number): Promise<SmugMugMedia[]> {
+  try {
+    return await listAlbumMedia({ albumKey, count, media: "photos" });
+  } catch (err) {
+    failures++;
+    console.error(`Work page: album ${albumKey} failed`, err);
+    return [];
+  }
+}
+
+const [portfolio, ...tradeSets] = await Promise.all([
+  load(PORTFOLIO_ALBUM_KEY, 60),
+  ...TRADES.map((t) => load(t.albumKey, 9)),
+]);
+
+// Deterministic order (newest first) and no repeats of portfolio shots.
+const inPortfolio = new Set(portfolio.map((m) => m.id));
+const latest = tradeSets
+  .flat()
+  .filter((m) => !inPortfolio.has(m.id))
+  .sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""))
+  .slice(0, 24);
+
+// Don't pin a partially broken page in the cache for an hour.
+if (failures > 0 && Astro.cache.enabled) Astro.cache.set({ maxAge: 60, swr: 0 });
+---
+<BaseLayout title="Work" description="Construction photography, video and drone work across dirt work, concrete, demolition and roofing projects.">
+  <PageHero
+    eyebrow="Portfolio"
+    title={["The work,", "by trade."]}
+    intro="Real projects, real crews. Pick a trade to see the full set of photos, video and aerials."
+  />
+
+  {portfolio.length > 0 && (
+    <Section>
+      <SectionHeading eyebrow="Selected work" title="Best of the job site." />
+      <div class="mt-14"><WorkGallery media={portfolio} /></div>
+    </Section>
+  )}
+
+  <Section class={portfolio.length > 0 ? "border-t border-line" : ""}>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {TRADES.map((t, i) => (
+        <a href={`/work/${t.slug}`} class="group block">
+          <div class="overflow-hidden">
+            <div class="transition-transform duration-700 group-hover:scale-[1.02]">
+              <MediaFrame name={`work.cover.${t.slug}`} />
+            </div>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between gap-4">
+            <h2 class="font-display text-2xl font-bold uppercase text-bone">
+              <span class="label mr-3 align-middle text-subtle">{String(i + 1).padStart(2, "0")}</span>{t.label}
+            </h2>
+            <span class="label text-subtle group-hover:text-brand-bright">View →</span>
+          </div>
+          <p class="mt-1 text-sm text-muted">{t.summary}</p>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  {latest.length > 0 && (
+    <Section class="border-t border-line">
+      <SectionHeading eyebrow="Latest" title="Fresh off the job." />
+      <div class="mt-14"><WorkGallery media={latest} /></div>
+    </Section>
+  )}
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import MediaFrame from "../../components/MediaFrame.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import Arrow from "../../components/Arrow.astro";
+import Faq from "../../components/Faq.astro";
+import Section from "../../components/Section.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+
+const FORMATS = [
+  {
+    slot: "video.fmt.recruiting",
+    title: "Company & recruiting films",
+    length: "60–120s",
+    body: "Show operators and tradespeople the equipment, the culture and the work. The video you send every applicant.",
+  },
+  {
+    slot: "video.fmt.timelapse",
+    title: "Progress timelapse",
+    length: "30–90s",
+    body: "Fixed cameras or repeat drone paths from groundbreak to close-out. Owners love them; so do future clients.",
+  },
+  {
+    slot: "video.fmt.testimonial",
+    title: "Client & owner testimonials",
+    length: "45–90s",
+    body: "Your clients on camera, on the site you built for them. The most persuasive thing you can put in a proposal.",
+  },
+];
+
+const FAQ = [
+  {
+    q: "How long is a shoot day?",
+    a: "Most projects are a half or full day on site. We plan around your schedule and capture photo, video and drone in the same visit whenever possible.",
+  },
+  {
+    q: "Do you fly drones on active sites?",
+    a: "Yes, under FAA Part 107 rules and your site’s safety plan. We coordinate flight windows with your superintendent and avoid flying over working crews.",
+  },
+  {
+    q: "Can we get vertical versions for social?",
+    a: "Yes — vertical cuts can be added to any video package. If you want us to post and manage them too, that’s our social add-on.",
+  },
+  {
+    q: "What do we receive?",
+    a: "Final edits in the formats you need (horizontal, vertical, square), licensed music, captions, and a set of raw b-roll clips for your own future use.",
+  },
+];
+---
+<BaseLayout
+  title="Construction Video"
+  description="Construction video production: recruiting films, progress timelapses, owner updates, client testimonials and vertical cuts — all from one shoot day."
+>
+  <PageHero
+    eyebrow="Construction video"
+    title={["Scale, speed", "and craft — moving."]}
+    intro="Video shows what a photo can’t: the size of the operation, the pace of the crew and the people behind the work. One shoot day becomes a library you’ll use for years."
+  >
+    <ButtonLink href="/contact" slot="actions">Plan a shoot day</ButtonLink>
+    <ButtonLink href="/work" variant="ghost" slot="actions">See the work</ButtonLink>
+    <div slot="media"><MediaFrame name="video.hero" priority /></div>
+  </PageHero>
+
+  <Section>
+    <SectionHeading eyebrow="Formats" title="What we make." intro="Pick what you need — most shoot days produce two or three of these." />
+    <div class="mt-14 grid gap-10 lg:grid-cols-3">
+      {FORMATS.map((f) => (
+        <article>
+          <MediaFrame name={f.slot} />
+          <p class="label mt-5 text-subtle">{f.length}</p>
+          <h3 class="mt-2 text-xl font-semibold text-bone">{f.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{f.body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section class="border-t border-line bg-ink-raised">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="mx-auto w-full max-w-[260px] lg:col-span-4">
+        <MediaFrame name="video.fmt.vertical" />
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <SectionHeading
+          eyebrow="Add-on · Vertical & social"
+          title="Cut for the feed, from the same day."
+          intro="Add vertical edits to any video package — 15 to 30 second cuts with captions, made for Reels, TikTok, Shorts and LinkedIn. Want us to post them too? Social management is available only as an add-on to a photo or video package."
+        />
+        <a href="/services/social-media" class="label mt-8 inline-flex items-center gap-2 text-brand-bright">How the social add-on works <Arrow /></a>
+      </div>
+    </div>
+  </Section>
+
+  <Faq items={FAQ} />
+  <CtaBand />
+</BaseLayout>

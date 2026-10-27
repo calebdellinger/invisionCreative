@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import { SITE } from "../../data/site";
+---
+<BaseLayout title="Message not sent">
+  <meta name="robots" content="noindex" slot="head" />
+  <PageHero
+    eyebrow="Not sent"
+    title={["That didn’t", "go through."]}
+    intro={`Your message couldn’t be sent — often because the spam check needs JavaScript. Please try again, or email ${SITE.email} directly.`}
+  >
+    <ButtonLink href="/contact" slot="actions">Try again</ButtonLink>
+    <ButtonLink href={`mailto:${SITE.email}`} slot="actions" variant="ghost">Email us</ButtonLink>
+  </PageHero>
+  <div class="pb-24"></div>
+</BaseLayout>

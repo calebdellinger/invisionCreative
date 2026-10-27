@@ -1,0 +1,15 @@
+---
+import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
+
+/** Plain, readable layout for policy pages. */
+const { title, updated } = Astro.props as { title: string; updated: string };
+---
+<Container class="pb-24 pt-[calc(var(--header-height)+4rem)]">
+  <Eyebrow>Legal</Eyebrow>
+  <h1 class="font-display mt-6 text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold uppercase leading-[0.95] text-bone">{title}</h1>
+  <p class="label mt-4 text-subtle">Last updated {updated}</p>
+  <div class="mt-12 max-w-3xl space-y-6 leading-relaxed text-muted [&_h2]:mt-12 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-bone [&_a]:text-brand-bright [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_strong]:text-bone">
+    <slot />
+  </div>
+</Container>

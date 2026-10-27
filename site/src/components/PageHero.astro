@@ -1,0 +1,24 @@
+---
+import Container from "./Container.astro";
+import Eyebrow from "./Eyebrow.astro";
+
+/**
+ * Standard header for inner pages. `title` lines are stacked with <br>.
+ * Optional slots: "actions" (buttons) and "media" (full-width below).
+ */
+const { eyebrow, title, intro } = Astro.props as { eyebrow: string; title: string | string[]; intro?: string };
+const lines = Array.isArray(title) ? title : [title];
+const hasActions = Astro.slots.has("actions");
+const hasMedia = Astro.slots.has("media");
+---
+<header class="relative pt-[calc(var(--header-height)+4rem)] sm:pt-[calc(var(--header-height)+6rem)]">
+  <Container>
+    <div class="rise"><Eyebrow>{eyebrow}</Eyebrow></div>
+    <h1 class="font-display rise rise-1 mt-6 max-w-5xl text-[clamp(2.6rem,7.5vw,6.5rem)] font-extrabold uppercase leading-[0.9] text-bone">
+      {lines.map((l, i) => (<>{i > 0 && <br />}{l}</>))}
+    </h1>
+    {intro && <p class="rise rise-2 mt-8 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
+    {hasActions && <div class="rise rise-3 mt-10 flex flex-wrap gap-3"><slot name="actions" /></div>}
+  </Container>
+  {hasMedia && <Container class="mt-16 sm:mt-20"><slot name="media" /></Container>}
+</header>

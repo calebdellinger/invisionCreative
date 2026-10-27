@@ -1,0 +1,10 @@
+---
+/**
+ * Renders both logo files; CSS tokens (--logo-on-dark / --logo-on-light in
+ * global.css) decide which one shows, so it's right before any script runs
+ * and inside `.theme-dark` sections.
+ */
+const { class: className = "", alt = "" } = Astro.props as { class?: string; alt?: string };
+---
+<img src="/brand/logo_white.svg" alt={alt} class={className} style="display: var(--logo-on-dark)" />
+<img src="/brand/logo_dark.svg" alt={alt} class={className} style="display: var(--logo-on-light)" />

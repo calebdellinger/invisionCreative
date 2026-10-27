@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalPage from "../components/LegalPage.astro";
+import { SITE } from "../data/site";
+/* Starter policy — have it reviewed before relying on it. */
+---
+<BaseLayout title="Privacy Policy">
+  <LegalPage title="Privacy Policy" updated="October 2026">
+    <p>This policy explains what information Invision Creative (“we”) collects through this website, and how we use it.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Inquiry details</strong> you submit through the contact form: name, company, email, phone, project details, timeline and budget.</li>
+      <li><strong>Basic technical data</strong> such as browser type, approximate location and pages visited, processed by our hosting provider for security, spam prevention and performance.</li>
+    </ul>
+    <h2>How we use it</h2>
+    <p>To respond to inquiries, deliver your project files and operate the website. We do not sell your information or share it with advertisers.</p>
+    <h2>Service providers</h2>
+    <p>
+      We rely on trusted providers to run the site: Cloudflare for hosting, email delivery of form submissions and bot protection (Cloudflare Turnstile),
+      and SmugMug for hosting our portfolio and delivering client photo and video galleries. They process data only to provide those services.
+    </p>
+    <h2>Cookies</h2>
+    <p>
+      The site does not use advertising or analytics cookies. Your light/dark display choice is saved in your browser’s local storage.
+      Cloudflare Turnstile may set strictly necessary data to tell people from bots when you submit the contact form.
+    </p>
+    <h2>Retention & your choices</h2>
+    <p>
+      We keep inquiry and project records as long as needed to serve you and meet legal obligations. You can ask us to access, correct or delete your information at any time by emailing
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+    </p>
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </LegalPage>
+</BaseLayout>

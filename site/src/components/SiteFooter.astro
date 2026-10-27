@@ -1,0 +1,76 @@
+---
+import { NAV, SERVICES, SITE } from "../data/site";
+import Container from "./Container.astro";
+import BrandLogo from "./BrandLogo.astro";
+
+const SOCIAL_LABELS: Record<keyof typeof SITE.social, string> = {
+  instagram: "Instagram",
+  youtube: "YouTube",
+  linkedin: "LinkedIn",
+  vimeo: "Vimeo",
+};
+const socials = (Object.keys(SITE.social) as (keyof typeof SITE.social)[]).filter((k) => SITE.social[k]);
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-line bg-ink">
+  <Container class="py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <BrandLogo alt="Invision Creative" class="h-10 w-auto" />
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-muted">
+          Photo, video, drone and 3D capture for construction — and the AI that puts it to work. Serving the {SITE.region}.
+        </p>
+        <a href={`mailto:${SITE.email}`} class="mt-6 inline-block text-bone underline decoration-brand underline-offset-4 hover:text-brand-bright">{SITE.email}</a>
+        {SITE.phone && <p class="mt-2 text-sm text-muted">{SITE.phone}</p>}
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="label text-subtle">Site</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {NAV.map((n) => (
+            <li><a href={n.href} class="text-muted hover:text-bone">{n.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="label text-subtle">Services</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {SERVICES.map((s) => (
+            <li><a href={s.href} class="text-muted hover:text-bone">{s.title}</a></li>
+          ))}
+          <li><a href="/services/social-media" class="text-muted hover:text-bone">Social add-on</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="label text-subtle">Sister agency</p>
+        <a
+          href={SITE.marketingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group mt-4 block border border-line p-4 transition-colors hover:border-partner/60"
+        >
+          <span class="block text-sm font-semibold text-bone">Invision Marketing ↗</span>
+          <span class="mt-1 block text-xs leading-relaxed text-muted">Websites, SEO and paid campaigns that put your media to work.</span>
+          <span class="mt-3 block h-px w-10 bg-partner transition-all group-hover:w-16"></span>
+        </a>
+        {socials.length > 0 && (
+          <ul class="mt-6 flex gap-4 text-sm">
+            {socials.map((k) => (
+              <li><a href={SITE.social[k]} target="_blank" rel="noopener noreferrer" class="text-muted hover:text-bone">{SOCIAL_LABELS[k]}</a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-4 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Invision Creative. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="/privacy" class="hover:text-bone">Privacy</a>
+        <a href="/terms" class="hover:text-bone">Terms</a>
+      </div>
+    </div>
+  </Container>
+</footer>

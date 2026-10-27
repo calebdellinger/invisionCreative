@@ -1,0 +1,24 @@
+Using secrets defined in dist\server\.dev.vars
+19:52:34 [@astrojs/cloudflare] 
+ astro  v14.4.2 ready in 338 ms
+
+┃ Local    http://localhost:4321/
+
+✨ Parsed 12 valid redirect rules.
+✨ Parsed 4 valid header rules.
+GET / 200 OK (15ms)
+GET /brand/logo_white.svg 304 Not Modified (10ms)
+GET /brand/logo_dark.svg 304 Not Modified (13ms)
+GET /media/hero-poster.jpg 200 OK (4ms)
+GET /media/hero-1920.mp4 200 OK (5ms)
+GET /services/photography 200 OK (3ms)
+GET /brand/logo_white.svg 304 Not Modified (10ms)
+GET /brand/logo_dark.svg 304 Not Modified (4ms)
+GET / 304 Not Modified (3ms)
+GET /brand/logo_white.svg 304 Not Modified (8ms)
+GET /brand/logo_dark.svg 304 Not Modified (8ms)
+GET /media/hero-poster.jpg 304 Not Modified (8ms)
+GET /media/hero-1920.mp4 304 Not Modified (4ms)
+GET /services/photography 304 Not Modified (4ms)
+GET /brand/logo_white.svg 304 Not Modified (14ms)
+GET /brand/logo_dark.svg 304 Not Modified (7ms)

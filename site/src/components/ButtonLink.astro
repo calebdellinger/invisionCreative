@@ -1,0 +1,20 @@
+---
+type Variant = "primary" | "ghost" | "light";
+const VARIANTS: Record<Variant, string> = {
+  primary: "bg-brand text-white hover:bg-brand-bright",
+  ghost: "border border-line-strong text-bone hover:border-bone/60 hover:bg-bone/5",
+  light: "bg-bone text-ink hover:bg-bone/85",
+};
+const { href, variant = "primary", class: className = "" } = Astro.props as {
+  href: string;
+  variant?: Variant;
+  class?: string;
+};
+const external = href.startsWith("http");
+---
+<a
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+  class={`inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-sm font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-bright ${VARIANTS[variant]} ${className}`}
+><slot /></a>

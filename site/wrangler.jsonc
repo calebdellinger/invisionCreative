@@ -1,0 +1,44 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "invision-creative",
+	"compatibility_date": "2026-10-12",
+	"compatibility_flags": ["global_fetch_strictly_public"],
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	/*
+	 * PRIVATE PREVIEW — locked behind Cloudflare Access (Zero Trust).
+	 * At launch, replace this with invisioncreative.io + www.invisioncreative.io.
+	 */
+	"routes": [
+		{ "pattern": "preview.invisioncreative.io", "custom_domain": true }
+	],
+	/* No *.workers.dev test address — the real domain is the only one. */
+	"workers_dev": false,
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	/*
+	 * Contact-form email. Leads are sent to ONE fixed inbox, so the form can
+	 * never be abused to email anyone else. The address must be verified under
+	 * Email Routing → Destination addresses in the Cloudflare dashboard.
+	 */
+	"send_email": [
+		{
+			"name": "CONTACT_EMAIL",
+			"destination_address": "invisioncreative.io@gmail.com"
+		}
+	],
+	/*
+	 * Non-secret settings. Secrets (SMUGMUG_API_KEY, TURNSTILE_SECRET_KEY) are
+	 * set with `npx wrangler secret put <NAME>` and locally in .dev.vars.
+	 */
+	"vars": {
+		/* Must be an address on a domain onboarded to Cloudflare Email. */
+		"CONTACT_FROM_ADDRESS": "website@invisioncreative.io",
+		/* Where leads go. Must match send_email.destination_address above. */
+		"CONTACT_TO_ADDRESS": "invisioncreative.io@gmail.com"
+	}
+}

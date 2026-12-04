@@ -1,8 +1,12 @@
 ---
 import BeforeAfter from "../BeforeAfter.astro";
+import DemoSiteNav from "./DemoSiteNav.astro";
 import Shot from "./Shot.astro";
 import { DEMO_COLOUR, DEMO_MONO, DEMO_ROLL, shotSrc } from "../../data/portfolio";
-/** Colour-vs-mono slider over one frame, then the rest of the shoot as hover-to-widen panels. */
+/**
+ * Colour-vs-mono slider over one frame, dressed as a demolition company's
+ * homepage (mock glass navbar), then the rest of the shoot as hover-to-widen panels.
+ */
 ---
 <BeforeAfter
   before={shotSrc(DEMO_COLOUR)}
@@ -12,7 +16,10 @@ import { DEMO_COLOUR, DEMO_MONO, DEMO_ROLL, shotSrc } from "../../data/portfolio
   beforeLabel="Colour"
   afterLabel="Mono"
   aspect="16 / 9"
-/>
+  labelsAt="bottom"
+>
+  <DemoSiteNav />
+</BeforeAfter>
 <div class="group/acc mt-4 grid grid-cols-2 gap-3 lg:flex lg:h-[26rem]" role="list" aria-label="More frames from the demolition shoot">
   {DEMO_ROLL.map((s, i) => (
     <div

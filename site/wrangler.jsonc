@@ -5,21 +5,14 @@
 	"compatibility_flags": ["global_fetch_strictly_public"],
 	"main": "@astrojs/cloudflare/entrypoints/server",
 	/*
-	 * PRIVATE PREVIEW — locked behind Cloudflare Access (Zero Trust).
-	 * At launch, replace this with invisioncreative.io + www.invisioncreative.io.
+	 * LIVE: the bare domain serves the site; www 301s to it with a Cloudflare
+	 * Redirect Rule. preview.* stays behind Cloudflare Access (Zero Trust).
 	 */
 	"routes": [
+		{ "pattern": "invisioncreative.io", "custom_domain": true },
+		{ "pattern": "www.invisioncreative.io", "custom_domain": true },
 		{ "pattern": "preview.invisioncreative.io", "custom_domain": true }
 	],
-	/*
-	 * LAUNCH: swap the routes above for these (docs/CLOUDFLARE_LAUNCH.md, step 6).
-	 * www redirects to the bare domain with a Cloudflare Redirect Rule.
-	 *
-	 * "routes": [
-	 *   { "pattern": "invisioncreative.io", "custom_domain": true },
-	 *   { "pattern": "www.invisioncreative.io", "custom_domain": true }
-	 * ],
-	 */
 	/* No *.workers.dev test address — the real domain is the only one. */
 	"workers_dev": false,
 	"assets": {

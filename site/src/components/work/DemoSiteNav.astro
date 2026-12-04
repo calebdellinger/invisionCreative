@@ -1,0 +1,308 @@
+---
+import { DEMO_ROLL } from "../../data/portfolio";
+/**
+ * A mock client website navbar laid over the colour/mono comparison on
+ * /services/photography, to show the photo "in use" on a demolition
+ * company's site. "Breakline" is fictional.
+ *
+ * Render it inside <BeforeAfter> (default slot). It renders three layers:
+ *   1. the navbar: one matte-glass pill plus a Services mega menu;
+ *   2. the mono veil: greys everything right of the slider (--pos), so the
+ *      navbar's yellow turns grey exactly at the split line;
+ *   3. the tone boost: on the mono side only, hovering "Get a bid" or the
+ *      Services menu pushes the greys there to deeper blacks and brighter whites.
+ *
+ * Decorative: hidden from assistive tech and not focusable. Hover is the
+ * interaction; clicks go nowhere.
+ */
+const SERVICES = [
+  { title: "Commercial demolition", blurb: "Full and selective tear-downs", icon: "M4 20V9l5-3v14M9 20V6l6-2v16M15 20V9l5 2v9M2 20h20" },
+  { title: "Interior strip-outs", blurb: "Back to the shell, ready to build", icon: "M3 21V7l9-4 9 4v14M7 21v-8h10v8M7 17h10" },
+  { title: "Concrete & slab removal", blurb: "Break, load and haul in one visit", icon: "M3 17l4-4 3 3 4-6 7 7M3 21h18" },
+  { title: "Site clearing", blurb: "Footings, stumps and debris, gone", icon: "M4 20h16M6 20l3-9h6l3 9M9 11l3-7 3 7" },
+];
+const LINKS = ["Projects", "Equipment", "Safety", "About"];
+const FEATURE = DEMO_ROLL[1];
+---
+<div class="demo-nav pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col items-center px-2.5 pt-2.5 font-sans sm:px-6 sm:pt-5" aria-hidden="true" data-demo-nav>
+  <!-- Bar -->
+  <div class="dn-matte pointer-events-auto flex w-full max-w-[62rem] items-center gap-2 rounded-full py-1 pl-3 pr-1 text-white sm:gap-4 sm:py-1.5 sm:pl-5 sm:pr-1.5">
+    <!-- Logo -->
+    <span class="flex shrink-0 cursor-pointer items-center gap-2.5">
+      <svg viewBox="0 0 24 24" class="h-4 w-4 sm:h-5 sm:w-5" fill="none">
+        <path d="M2 21 L9.5 4 L14 13 L17 8 L22 21 Z" class="fill-demo-yellow" />
+      </svg>
+      <span class="text-[11px] font-semibold tracking-[0.32em] sm:text-[13px]">BREAKLINE</span>
+    </span>
+
+    <!-- Links, with one indicator pill that glides to whichever link is hovered -->
+    <ul class="dn-links relative mx-auto hidden items-center text-[13px] text-white/70 md:flex" data-dn-links>
+      <span class="dn-ind pointer-events-none absolute inset-y-0 left-0 rounded-full bg-white/[0.09]" aria-hidden="true"></span>
+      <li data-svc class="relative flex cursor-pointer items-center gap-1.5 px-4 py-2 transition-colors duration-200 hover:text-white">
+        Services
+        <svg viewBox="0 0 12 12" class="dn-chev h-2.5 w-2.5 transition-transform duration-300" fill="none">
+          <path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </li>
+      {LINKS.map((l) => (
+        <li class="relative cursor-pointer px-4 py-2 transition-colors duration-200 hover:text-white">{l}</li>
+      ))}
+    </ul>
+
+    <!-- Right side -->
+    <span class="ml-auto flex shrink-0 items-center gap-1.5 md:ml-0">
+      <span class="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 text-white/70 transition-colors duration-200 hover:border-white/25 hover:text-white lg:flex">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none">
+          <path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span data-boost-cta class="dn-cta group/cta flex cursor-pointer items-center gap-2 rounded-full bg-demo-yellow py-1 pl-3.5 pr-1 text-[10px] font-semibold text-demo-ink sm:gap-3 sm:pl-5 sm:text-[13px]">
+        Get a bid
+        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-demo-ink text-demo-yellow transition-transform duration-300 ease-out group-hover/cta:-rotate-45 sm:h-7 sm:w-7">
+          <svg viewBox="0 0 12 12" class="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none">
+            <path d="M2 6 H10 M6.5 2.5 L10 6 L6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </span>
+      <span class="flex h-7 w-7 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-full border border-white/10 md:hidden">
+        <span class="h-px w-3 bg-white"></span>
+        <span class="h-px w-3 bg-white"></span>
+      </span>
+    </span>
+  </div>
+
+  <!-- Services mega menu (desktop). The outer shell's top padding bridges the gap from the link to the panel. -->
+  <div class="demo-mega pointer-events-auto invisible hidden w-full max-w-[62rem] pt-2 md:block" data-boost-panel>
+    <div class="demo-mega-panel dn-matte grid grid-cols-5 gap-2 rounded-[1.75rem] p-2 text-white">
+      <div class="col-span-3 p-3">
+        <p class="px-2 text-[10px] font-medium uppercase tracking-[0.28em] text-white/40">Services</p>
+        <ul class="mt-2 grid gap-0.5">
+          {SERVICES.map((s) => (
+            <li class="group/s flex cursor-pointer items-center gap-3.5 rounded-2xl p-2 transition-colors duration-200 hover:bg-white/[0.06]">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 transition-colors duration-200 group-hover/s:border-demo-yellow/50 group-hover/s:text-demo-yellow">
+                <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none">
+                  <path d={s.icon} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[13px] font-medium">{s.title}</span>
+                <span class="block text-[12px] text-white/45">{s.blurb}</span>
+              </span>
+              <svg viewBox="0 0 12 12" class="mr-2 h-3 w-3 -translate-x-1 text-white/0 transition-all duration-200 group-hover/s:translate-x-0 group-hover/s:text-white" fill="none">
+                <path d="M2 6 H10 M6.5 2.5 L10 6 L6.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="group/card relative col-span-2 cursor-pointer overflow-hidden rounded-[1.25rem]">
+        <img src={`/media/portfolio/${FEATURE.id}-800.jpg`} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-105" />
+        <span class="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent"></span>
+        <span class="absolute left-3 top-3 rounded-full bg-demo-yellow px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-demo-ink">Featured job</span>
+        <span class="absolute inset-x-4 bottom-4">
+          <span class="block text-[15px] font-semibold leading-snug">Two machines, one pile, gone by Friday.</span>
+          <span class="mt-2 flex items-center gap-1.5 text-[12px] text-white/70 transition-colors duration-200 group-hover/card:text-demo-yellow">
+            See the project
+            <span class="transition-transform duration-200 group-hover/card:translate-x-1">→</span>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mono veil: greys everything beneath it right of the slider. Reads the same --pos as the image clip, so it never lags. -->
+<div class="pointer-events-none absolute inset-y-0 right-0 z-[25] backdrop-grayscale" style="left: var(--pos)" aria-hidden="true"></div>
+
+<!-- Tone boost: sits over the hovered element, mono side only (positioned by the script below). -->
+<div class="dn-boost pointer-events-none absolute z-[26]" aria-hidden="true" data-dn-boost></div>
+
+<style>
+  /* Matte glass: heavy blur, low shine, a dark neutral tint and fine grain. */
+  .dn-matte {
+    position: relative;
+    isolation: isolate;
+    background-color: rgb(22 21 20 / 0.5);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.55);
+    -webkit-backdrop-filter: blur(28px) saturate(0.85) brightness(0.92);
+    backdrop-filter: blur(28px) saturate(0.85) brightness(0.92);
+  }
+
+  /* Link hover indicator (positioned by the script). */
+  .dn-ind {
+    width: var(--iw, 0px);
+    transform: translateX(var(--ix, 0px));
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+  .dn-links:hover .dn-ind,
+  .demo-nav:has(.demo-mega:hover) .dn-ind {
+    opacity: 1;
+  }
+
+  .dn-cta {
+    box-shadow: 0 8px 22px -10px var(--demo-yellow);
+    transition: background-color 0.2s ease, box-shadow 0.3s ease;
+  }
+  .dn-cta:hover {
+    background-color: var(--demo-yellow-hot);
+    box-shadow: 0 10px 28px -8px var(--demo-yellow);
+  }
+
+  /*
+   * Mega menu: wipes down with clip-path rather than fading, because an
+   * opacity animation on a backdrop-filter element can drop the blur mid-way.
+   */
+  .demo-mega {
+    transition: visibility 0s linear 0.4s;
+  }
+  .demo-mega-panel {
+    clip-path: inset(0 0 100% 0 round 1.75rem);
+    transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .demo-mega-panel > * {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.25s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .demo-nav:has([data-svc]:hover) .demo-mega,
+  .demo-mega:hover {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .demo-nav:has([data-svc]:hover) .demo-mega-panel,
+  .demo-mega:hover .demo-mega-panel {
+    clip-path: inset(0 0 0 0 round 1.75rem);
+  }
+  .demo-nav:has([data-svc]:hover) .demo-mega-panel > *,
+  .demo-mega:hover .demo-mega-panel > * {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.06s;
+  }
+  .demo-nav:has([data-svc]:hover) .dn-chev,
+  .demo-nav:has(.demo-mega:hover) .dn-chev {
+    transform: rotate(180deg);
+  }
+  .demo-nav:has(.demo-mega:hover) [data-svc] {
+    color: white;
+  }
+
+  /*
+   * Tone boost. Geometry comes from --bx/--by/--bw/--bh (the hovered zone)
+   * and --px (the slider, in px); it only covers the part right of the
+   * slider. Registered properties so the zone glides between targets.
+   */
+  @property --bx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --by { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --bw { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --bh { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  .dn-boost {
+    --left: max(var(--px, 50%), var(--bx));
+    left: var(--left);
+    top: var(--by);
+    width: max(0px, calc(var(--bx) + var(--bw) - var(--left)));
+    height: var(--bh);
+    border-radius: var(--br, 999px);
+    -webkit-backdrop-filter: contrast(1) brightness(1);
+    backdrop-filter: contrast(1) brightness(1);
+    transition:
+      --bx 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      --by 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      --bw 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      --bh 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      -webkit-backdrop-filter 0.3s ease,
+      backdrop-filter 0.3s ease;
+  }
+  /* First placement jumps straight to the target instead of gliding in from the corner. */
+  .dn-boost.jump {
+    transition: -webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease;
+  }
+  .dn-boost.is-on {
+    /* Same greys, pushed apart: deeper blacks, brighter whites. */
+    -webkit-backdrop-filter: contrast(1.75) brightness(1.06);
+    backdrop-filter: contrast(1.75) brightness(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo-nav *,
+    .demo-nav *::after,
+    .dn-boost {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-demo-nav]").forEach((nav) => {
+    const ba = nav.closest<HTMLElement>("[data-before-after]");
+    const boost = ba?.querySelector<HTMLElement>("[data-dn-boost]");
+    const input = ba?.querySelector<HTMLInputElement>("input[type=range]");
+    if (!ba || !boost || !input) return;
+
+    // Slider position in px, for the boost's mono-side cut.
+    const syncPos = () => boost.style.setProperty("--px", `${(+input.value / 100) * ba.clientWidth}px`);
+    input.addEventListener("input", syncPos);
+    new ResizeObserver(syncPos).observe(ba);
+    syncPos();
+
+    // Link indicator pill.
+    const links = nav.querySelector<HTMLElement>("[data-dn-links]");
+    links?.querySelectorAll<HTMLElement>("li").forEach((li) => {
+      li.addEventListener("pointerenter", () => {
+        links.style.setProperty("--ix", `${li.offsetLeft}px`);
+        links.style.setProperty("--iw", `${li.offsetWidth}px`);
+      });
+    });
+
+    // Tone boost zones: "Get a bid", or the open Services panel.
+    const shell = nav.querySelector<HTMLElement>("[data-boost-panel]");
+    const panel = shell?.firstElementChild as HTMLElement | null;
+    const svc = nav.querySelector<HTMLElement>("[data-svc]");
+    const cta = nav.querySelector<HTMLElement>("[data-boost-cta]");
+    let timer = 0;
+    const place = (el: HTMLElement, radius: string) => {
+      const r = el.getBoundingClientRect();
+      const b = ba.getBoundingClientRect();
+      const fresh = !boost.classList.contains("is-on");
+      if (fresh) boost.classList.add("jump");
+      boost.style.setProperty("--bx", `${r.left - b.left}px`);
+      boost.style.setProperty("--by", `${r.top - b.top}px`);
+      boost.style.setProperty("--bw", `${r.width}px`);
+      boost.style.setProperty("--bh", `${r.height}px`);
+      boost.style.setProperty("--br", radius);
+      if (fresh) {
+        void boost.offsetWidth; // commit the geometry before re-enabling the glide
+        boost.classList.remove("jump");
+      }
+      boost.classList.add("is-on");
+    };
+    const off = () => {
+      clearTimeout(timer);
+      boost.classList.remove("is-on");
+    };
+
+    cta?.addEventListener("pointerenter", () => {
+      clearTimeout(timer);
+      place(cta, "999px");
+    });
+    cta?.addEventListener("pointerleave", off);
+
+    // Wait for the panel to start its wipe so the boost doesn't land on bare photo.
+    const menuOn = () => {
+      clearTimeout(timer);
+      if (panel) timer = window.setTimeout(() => place(panel, "1.75rem"), 120);
+    };
+    // Stay on while the pointer travels from the link to the panel.
+    const menuOff = () => requestAnimationFrame(() => {
+      if (!nav.querySelector("[data-svc]:hover, [data-boost-panel]:hover")) off();
+    });
+    [svc, shell].forEach((el) => {
+      el?.addEventListener("pointerenter", menuOn);
+      el?.addEventListener("pointerleave", menuOff);
+    });
+  });
+</script>

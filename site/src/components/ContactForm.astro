@@ -10,8 +10,20 @@ const SERVICES = ["Photography", "Video", /* "Drone", */ "Social add-on"];
 const TIMELINES = ["Within 2 weeks", "This month", "1–3 months", "Just planning"];
 const BUDGETS = ["Under $2,500", "$2,500–$7,500", "$7,500–$20,000", "$20,000+", "Not sure yet"];
 
-// Public site key (safe to expose). Falls back to Cloudflare's always-pass test key.
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+// Public site key (safe to expose, so it lives in the repo). Production builds
+// must never fall back to Cloudflare's test key: its dummy tokens fail against
+// the real TURNSTILE_SECRET_KEY ("spam check failed"). Builds made from a git
+// worktree have no .env.production, so the real key is the production default.
+// `astro dev` keeps the always-pass test key (the real widget rejects localhost).
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGLB1usyXOLlhG87"; // widget "invision-creative"
+const TURNSTILE_TEST_KEY = "1x00000000000000000000AA";
+const envKey: string = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const isTestKey = (k: string) => /^[123]x0+[A-F]{2}$/.test(k);
+const turnstileSiteKey = import.meta.env.DEV
+  ? envKey || TURNSTILE_TEST_KEY
+  : envKey && !isTestKey(envKey)
+    ? envKey
+    : TURNSTILE_SITE_KEY;
 
 const field =
   "mt-2 w-full rounded-sm border border-line bg-ink-high px-4 py-3 text-bone placeholder:text-subtle focus:border-brand focus:outline-none";

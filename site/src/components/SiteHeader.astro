@@ -1,14 +1,14 @@
 ---
 import { NAV } from "../data/site";
 import BrandLogo from "./BrandLogo.astro";
-import ThemeToggle from "./ThemeToggle.astro";
 
 // Prerendered pages report paths like /about.html or /index.html — normalize to /about, /.
 const pathname = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
 const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-// The home hero is always dark (text over video), so the transparent header
-// above it stays dark too — even in light mode — until the page scrolls.
-const isHome = pathname === "/";
+// Pages that open on a dark, full-bleed hero (text over video): the transparent
+// header above it stays dark too — even in light mode — until the page scrolls.
+const DARK_HERO = ["/", "/services/videography", "/services/drone"];
+const isHome = DARK_HERO.includes(pathname);
 ---
 <header
   id="site-header"
@@ -17,10 +17,10 @@ const isHome = pathname === "/";
 >
   <div class="mx-auto flex h-[var(--header-height)] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
     <a href="/" class="flex items-center" aria-label="Invision Creative — home">
-      <BrandLogo class="h-9 w-auto sm:h-10" />
+      <BrandLogo class="h-11.5 w-auto sm:h-13" />
     </a>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
       {NAV.map((item) => (
         <a
           href={item.href}
@@ -28,14 +28,12 @@ const isHome = pathname === "/";
           class={`label text-[12px] transition-colors ${isActive(item.href) ? "text-bone" : "text-muted hover:text-bone"}`}
         >{item.label}</a>
       ))}
-      <ThemeToggle />
       <a href="/contact" class="rounded-sm bg-brand px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-brand-bright">
         Book a site visit
       </a>
     </nav>
 
-    <div class="flex items-center gap-2 md:hidden">
-      <ThemeToggle />
+    <div class="flex items-center gap-2 lg:hidden">
       <button
         type="button"
         id="menu-button"
@@ -55,7 +53,7 @@ const isHome = pathname === "/";
   <div
     id="mobile-menu"
     hidden
-    class="h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-line bg-ink px-5 pb-10 pt-6 md:hidden"
+    class="h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t border-line bg-ink px-5 pb-10 pt-6 lg:hidden"
   >
     <nav class="flex flex-col" aria-label="Mobile">
       {NAV.map((item, i) => (

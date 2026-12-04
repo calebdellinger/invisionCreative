@@ -1,56 +1,56 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import CtaBand from "../components/CtaBand.astro";
 import MediaFrame from "../components/MediaFrame.astro";
-import Section from "../components/Section.astro";
-import SectionHeading from "../components/SectionHeading.astro";
-import { myStoryBlocks } from "../data/myStory";
+import ButtonLink from "../components/ButtonLink.astro";
+import Arrow from "../components/Arrow.astro";
+import Container from "../components/Container.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import { SITE } from "../data/site";
 
-const chapters = myStoryBlocks.flatMap((b) => (b.kind === "split" ? [b] : []));
+/*
+ * One portrait, one short story. The longer "chapters" version of this page
+ * lives in src/data/myStory.ts if you ever want it back.
+ */
+const description =
+  "The story behind Invision Creative — a photographer who grew up working outdoors and now documents the crews, machines and projects that shape our region.";
+
+const schema = [
+  {
+    "@type": "AboutPage",
+    "@id": `${SITE.url}/about#page`,
+    url: `${SITE.url}/about`,
+    name: `About ${SITE.name}`,
+    description,
+    about: { "@id": `${SITE.url}/#business` },
+  },
+];
 ---
-<BaseLayout
-  title="About"
-  description="The story behind Invision Creative — a photographer who grew up outdoors and now documents the people who build things."
->
-  <PageHero eyebrow="About" title={["Behind", "the lens."]} />
+<BaseLayout title="About" description={description} schema={schema}>
+  <section class="flex flex-1 items-center pb-20 pt-[calc(var(--header-height)+3rem)] sm:pb-28 sm:pt-[calc(var(--header-height)+5rem)]">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div class="rise mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+          <MediaFrame name="about.portrait" priority class="grayscale" />
+        </div>
 
-  <Section class="pt-12 sm:pt-16">
-    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-      <div class="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-        <MediaFrame name="about.portrait" priority class="grayscale" />
-      </div>
-      <div class="lg:col-span-6 lg:col-start-7">
-        <SectionHeading
-          eyebrow="Why construction"
-          title="I photograph people who build things."
-          intro="I grew up working outside — landscaping summers paid for my first camera. Today Invision Creative documents the crews, machines and projects that shape our region, and builds the tools that put that media to work."
-        />
-      </div>
-    </div>
-  </Section>
-
-  <Section class="border-t border-line">
-    <ol class="space-y-24">
-      {chapters.map((block, i) => (
-        <li class="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div class={`lg:col-span-6 ${block.imageSide === "right" ? "lg:order-2 lg:col-start-7" : ""}`}>
-            <div
-              class="relative overflow-hidden border border-line bg-ink-raised"
-              style={`aspect-ratio: ${block.width} / ${block.height}; max-height: 34rem`}
-            >
-              <img src={block.image.src} alt={block.image.alt} loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
-            </div>
+        <div class="lg:col-span-6 lg:col-start-7">
+          <div class="rise"><Eyebrow>About</Eyebrow></div>
+          <h1 class="font-display rise rise-1 mt-6 text-[clamp(2.6rem,6.5vw,5.5rem)] font-extrabold uppercase leading-[0.9] text-bone">
+            Behind<br />the lens<span class="text-brand">.</span>
+          </h1>
+          <p class="rise rise-2 mt-8 max-w-xl text-lg leading-relaxed text-muted">
+            I bought my first camera in the 8th grade with money saved from summer landscaping work, and I’ve been outside
+            with a camera ever since — from cold mornings in the Mt. Baker parking lot to blue hour on the beach. Today
+            Invision Creative points that lens at the people who build things: the crews, machines and projects shaping our
+            region. I’d be honored to help bring your vision to life in photo and video, and to build a working
+            relationship that stands the test of time.
+          </p>
+          <div class="rise rise-3 mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="/contact">Book a site visit <Arrow /></ButtonLink>
+            <ButtonLink href="/services/photography" variant="ghost">See the work</ButtonLink>
           </div>
-          <div class={`lg:col-span-5 ${block.imageSide === "right" ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
-            <p class="label text-subtle">Chapter {String(i + 1).padStart(2, "0")}</p>
-            <h2 class="font-display mt-4 text-3xl font-bold uppercase text-bone">{block.title}</h2>
-            <p class="mt-4 text-lg leading-relaxed text-muted">{block.body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </Section>
-
-  <CtaBand title="Let’s build something worth showing." />
+        </div>
+      </div>
+    </Container>
+  </section>
 </BaseLayout>

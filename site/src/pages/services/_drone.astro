@@ -1,0 +1,315 @@
+---
+/*
+ * DRONE PAGE — HIDDEN FOR NOW.
+ * The leading underscore in the filename tells Astro not to build this page.
+ * To bring it back: rename to drone.astro, uncomment the Drone entries in
+ * src/data/site.ts (NAV + SERVICES) and ContactForm.astro, and remove the
+ * /services/drone redirect in public/_redirects.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ConcretePanorama360 from "../../components/ConcretePanorama360.astro";
+import MediaFrame from "../../components/MediaFrame.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import Container from "../../components/Container.astro";
+import Faq from "../../components/Faq.astro";
+import Section from "../../components/Section.astro";
+import LoopVideo from "../../components/work/LoopVideo.astro";
+import Shot from "../../components/work/Shot.astro";
+import { AERIAL_FILM, AERIALS, ROOF } from "../../data/portfolio";
+
+/*
+ * The drone page is a flight: scroll to take off over a top-down aerial, then
+ * the work grouped by altitude, the top-down film in a gimbal lens, a 360° you
+ * can look around, and the pre-flight checklist. Instrument and survey-map
+ * styling (altitude ladder, compass, contours) — not the video page's camera HUD.
+ */
+const ROOF_AERIAL = ROOF.find((s) => s.id === "pnw-platinum-roofing-5")!;
+
+/** Altitude ladder ticks, 0–400 ft (the Part 107 ceiling). */
+const LADDER = Array.from({ length: 9 }, (_, i) => i * 50);
+
+/** Compass ring for the gimbal lens: 72 ticks, every sixth one longer. */
+const TICKS = Array.from({ length: 72 }, (_, i) => {
+  const a = (i / 72) * Math.PI * 2;
+  const r0 = i % 6 === 0 ? 89 : 93;
+  return { x1: 100 + Math.sin(a) * r0, y1: 100 - Math.cos(a) * r0, x2: 100 + Math.sin(a) * 98, y2: 100 - Math.cos(a) * 98, major: i % 6 === 0 };
+});
+const CARDINALS = [
+  { t: "N", x: 100, y: 16 },
+  { t: "E", x: 186, y: 103 },
+  { t: "S", x: 100, y: 190 },
+  { t: "W", x: 14, y: 103 },
+];
+
+const BANDS = [
+  { code: "ALT · HIGH", title: "Straight down", note: "Layout, access, staging", level: 3 },
+  { code: "ALT · MID", title: "Oblique", note: "Scale and context", level: 2 },
+  { code: "ALT · LOW", title: "Roof height", note: "Crews and craft", level: 1 },
+];
+
+const CHECKLIST = [
+  "Licensed under FAA Part 107",
+  "Flight windows set with your superintendent",
+  "No flying over working crews",
+  "Weather checked before we launch",
+];
+
+const FAQ = [
+  {
+    q: "Are you licensed to fly commercially?",
+    a: "Yes. We fly under FAA Part 107 rules and follow your site’s safety plan. We coordinate flight windows with your superintendent and avoid flying over working crews.",
+  },
+  {
+    q: "Can drone be booked on its own?",
+    a: "Yes, but most clients add it to a photo or video shoot day — it’s the same visit, and the aerials match the rest of the set.",
+  },
+  {
+    q: "What about weather?",
+    a: "Wind and rain ground drones. If the forecast turns, we’ll work with you to move the flight and still capture the ground coverage as planned.",
+  },
+  {
+    q: "What do we receive?",
+    a: "Graded full-resolution stills and edited flyover clips in your private gallery, plus raw aerial b-roll for your own future use.",
+  },
+];
+---
+<BaseLayout
+  title="Construction Drone Photo & Video"
+  description="Licensed drone photography and video for construction: top-down, oblique and roof-height aerials, flyovers and 360° panoramas from real job sites."
+>
+  <!-- 1 · Take-off: scroll to climb from roof height to 400 ft over a top-down aerial -->
+  <section class="theme-dark relative h-[260svh] bg-ink motion-reduce:h-[100svh]" style="--p: 0" aria-label="Introduction" data-ascent>
+    <div class="sticky top-0 h-[100svh] overflow-hidden">
+      <img
+        src="/media/portfolio/aerial-ascent-1920.jpg"
+        srcset="/media/portfolio/aerial-ascent-1920.jpg 1920w, /media/portfolio/aerial-ascent-3840.jpg 3840w"
+        sizes="100vw"
+        alt="Top-down aerial of a house surrounded by autumn trees"
+        fetchpriority="high"
+        decoding="async"
+        class="absolute inset-0 h-full w-full origin-center object-cover will-change-transform"
+        style="transform: scale(calc(2.6 - 1.6 * var(--p)))"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-ink/55"></div>
+      <div class="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:72px_72px]" aria-hidden="true"></div>
+
+      <!-- Reticle -->
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+        <div class="absolute inset-0 rounded-full border border-white/45"></div>
+        <div class="absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 -translate-y-full bg-white/60"></div>
+        <div class="absolute bottom-0 left-1/2 h-4 w-px -translate-x-1/2 translate-y-full bg-white/60"></div>
+        <div class="absolute left-0 top-1/2 h-px w-4 -translate-x-full -translate-y-1/2 bg-white/60"></div>
+        <div class="absolute right-0 top-1/2 h-px w-4 translate-x-full -translate-y-1/2 bg-white/60"></div>
+        <div class="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand"></div>
+      </div>
+
+      <!-- Heading tape -->
+      <div class="label pointer-events-none absolute left-1/2 top-[calc(var(--header-height)+1.25rem)] flex -translate-x-1/2 items-end gap-4 text-[10px] text-white/55 sm:gap-6" aria-hidden="true">
+        <span>W</span><span>·</span><span>NW</span><span>·</span>
+        <span class="relative text-white">N<span class="absolute -bottom-3 left-1/2 h-2 w-px -translate-x-1/2 bg-brand"></span></span>
+        <span>·</span><span>NE</span><span>·</span><span>E</span>
+      </div>
+
+      <!-- Altitude ladder -->
+      <div class="pointer-events-none absolute bottom-28 right-4 top-[calc(var(--header-height)+4.5rem)] w-14 sm:right-10 sm:w-20" aria-hidden="true">
+        <div class="absolute inset-y-0 right-0 w-px bg-white/30"></div>
+        {LADDER.map((ft) => (
+          <div class="absolute right-0 flex translate-y-1/2 items-center gap-2" style={`bottom: ${(ft / 400) * 100}%`}>
+            {ft % 100 === 0 && <span class="label text-[9px] text-white/60">{ft}</span>}
+            <span class={`h-px bg-white/50 ${ft % 100 === 0 ? "w-4" : "w-2"}`}></span>
+          </div>
+        ))}
+        <div class="absolute right-0 flex translate-x-1 translate-y-1/2 items-center gap-1" style="bottom: calc(var(--p) * 100%)">
+          <span class="label whitespace-nowrap bg-brand px-1.5 py-1 text-[10px] tabular-nums text-white" data-alt>000 FT</span>
+          <span class="h-0 w-0 border-y-[5px] border-l-[6px] border-y-transparent border-l-brand"></span>
+        </div>
+        <p class="label absolute -bottom-8 right-0 hidden whitespace-nowrap text-[9px] text-white/55 sm:block">AGL · Part 107 max</p>
+      </div>
+
+      <!-- Copy -->
+      <div class="absolute inset-x-0 bottom-0">
+        <Container class="pb-12 pr-20 sm:pb-16 sm:pr-32">
+          <p class="label rise flex items-center gap-3 text-brand-bright">
+            <span class="inline-block h-px w-8 bg-brand" aria-hidden="true"></span>Construction drone
+          </p>
+          <h1 class="font-display rise rise-1 mt-5 max-w-4xl text-[clamp(2.4rem,6.5vw,5.75rem)] font-extrabold uppercase leading-[0.86] text-bone">
+            The whole job,<br />from above<span class="text-brand">.</span>
+          </h1>
+          <div class="rise rise-2 mt-8 flex flex-wrap items-center gap-3">
+            <ButtonLink href="/contact">Book a site visit</ButtonLink>
+            <span class="label ml-2 flex items-center gap-2 text-[10px] text-white/70 transition-opacity" style="opacity: calc(1 - var(--p) * 4)" aria-hidden="true">
+              <span class="inline-block animate-bounce">↓</span> Scroll to take off
+            </span>
+          </div>
+        </Container>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Every altitude -->
+  <Section id="work" class="relative isolate overflow-hidden">
+    <div class="contours pointer-events-none absolute inset-0 -z-10 opacity-50" aria-hidden="true"></div>
+    <div class="flex flex-wrap items-baseline justify-between gap-4">
+      <h2 class="font-display text-[clamp(1.9rem,4.2vw,3.25rem)] font-bold uppercase leading-none text-bone">Every altitude.</h2>
+      <p class="label text-subtle">High · Mid · Low</p>
+    </div>
+
+    {BANDS.map((b, i) => (
+      <div class="mt-12 grid gap-6 border-t border-dashed border-line-strong pt-8 lg:grid-cols-12">
+        <div class="lg:col-span-3">
+          <div class="flex items-end gap-1" aria-hidden="true">
+            {[1, 2, 3].map((n) => (
+              <span class={`w-2 ${n <= b.level ? "bg-brand" : "bg-line-strong"}`} style={`height: ${n * 8}px`}></span>
+            ))}
+          </div>
+          <p class="label mt-4 text-brand-bright">{b.code}</p>
+          <h3 class="font-display mt-2 text-2xl font-bold uppercase text-bone">{b.title}</h3>
+          <p class="label mt-2 text-[10px] text-subtle">{b.note}</p>
+        </div>
+        <div class="lg:col-span-9">
+          {i === 0 && (
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-5">
+              <div class="relative aspect-[9/16] overflow-hidden sm:col-span-2">
+                <Shot shot={AERIALS[0]} fill sizes="(max-width: 640px) 50vw, 30vw" />
+              </div>
+              <div class="relative aspect-[9/16] overflow-hidden sm:col-span-3 sm:aspect-auto">
+                <MediaFrame name="drone.topdown" fill />
+              </div>
+            </div>
+          )}
+          {i === 1 && (
+            <div class="grid gap-4 sm:grid-cols-3 sm:grid-rows-2">
+              <div class="relative aspect-video overflow-hidden sm:col-span-2 sm:row-span-2 sm:aspect-auto">
+                <Shot shot={AERIALS[2]} fill sizes="(max-width: 640px) 100vw, 50vw" />
+              </div>
+              <div class="relative aspect-video overflow-hidden">
+                <MediaFrame name="drone.oblique" fill />
+              </div>
+              <div class="relative aspect-video overflow-hidden">
+                <Shot shot={ROOF_AERIAL} fill sizes="(max-width: 640px) 100vw, 25vw" />
+              </div>
+            </div>
+          )}
+          {i === 2 && (
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <MediaFrame name="drone.low" fill />
+              </div>
+              <div class="relative aspect-[4/3] overflow-hidden">
+                <MediaFrame name="drone.night" fill />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    ))}
+  </Section>
+
+  <!-- 3 · Gimbal lens: the top-down film inside a compass ring -->
+  <section class="theme-dark relative overflow-hidden bg-ink py-24 sm:py-32" aria-label="Top-down drone film">
+    <div class="contours pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+    <Container class="relative grid items-center gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="label text-brand-bright">Gimbal −90° · Flyover film</p>
+        <h2 class="font-display mt-4 text-[clamp(2.2rem,5.5vw,4.5rem)] font-extrabold uppercase leading-[0.88] text-bone">
+          Straight<br />down.
+        </h2>
+        <dl class="label mt-10 grid max-w-sm grid-cols-2 gap-px border border-line bg-line text-[10px]">
+          <div class="bg-ink p-4"><dt class="text-subtle">View</dt><dd class="mt-1 text-bone">Top-down</dd></div>
+          <div class="bg-ink p-4"><dt class="text-subtle">Subject</dt><dd class="mt-1 text-bone">Excavation</dd></div>
+          <div class="bg-ink p-4"><dt class="text-subtle">Use</dt><dd class="mt-1 text-bone">Progress, bids</dd></div>
+          <div class="bg-ink p-4"><dt class="text-subtle">Deliverable</dt><dd class="mt-1 text-bone">Clip + stills</dd></div>
+        </dl>
+      </div>
+      <div class="flex justify-center lg:col-span-7">
+        <div class="relative aspect-square w-[min(86vw,560px)]">
+          <svg class="spin-slow absolute inset-0 h-full w-full text-white/55" viewBox="0 0 200 200" aria-hidden="true">
+            {TICKS.map((t) => (
+              <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke="currentColor" stroke-width={t.major ? 0.8 : 0.4} />
+            ))}
+            {CARDINALS.map((c) => (
+              <text x={c.x} y={c.y} text-anchor="middle" font-size="7" font-family="ui-monospace, monospace" fill="currentColor">{c.t}</text>
+            ))}
+          </svg>
+          <div class="absolute inset-[11%] overflow-hidden rounded-full ring-1 ring-white/30">
+            <LoopVideo clip={AERIAL_FILM} fill />
+            <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+              <div class="absolute inset-x-0 top-1/2 h-px bg-white/35"></div>
+              <div class="absolute inset-y-0 left-1/2 w-px bg-white/35"></div>
+              <div class="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/50"></div>
+            </div>
+          </div>
+          <span class="absolute left-1/2 top-[7%] h-3 w-0.5 -translate-x-1/2 bg-brand" aria-hidden="true"></span>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 4 · 360° you can look around -->
+  <Section>
+    <ConcretePanorama360
+      lookDown
+      panoramaPath="/media/home-panorama-8192.jpg"
+      eyebrow="360° panorama · Drag to look around"
+      title="Fly it yourself."
+      hint=""
+    />
+  </Section>
+
+  <!-- 5 · Pre-flight checklist -->
+  <section class="relative overflow-hidden border-y border-line bg-ink-raised py-16 sm:py-20">
+    <div class="contours pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+    <Container class="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-4">
+        <p class="label text-subtle">Checklist · Every flight</p>
+        <h2 class="font-display mt-3 text-[clamp(1.9rem,4vw,3rem)] font-bold uppercase leading-none text-bone">Pre-flight.</h2>
+      </div>
+      <ul class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+        {CHECKLIST.map((c, i) => (
+          <li class="flex items-center gap-4 bg-ink p-5">
+            <span class="grid h-7 w-7 shrink-0 place-items-center border border-brand text-sm text-brand-bright" aria-hidden="true">✓</span>
+            <span class="text-sm font-medium text-bone">{c}</span>
+            <span class="label ml-auto text-[10px] text-subtle" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </section>
+
+  <Faq items={FAQ} />
+  <CtaBand />
+</BaseLayout>
+
+<script>
+  // Take-off: map scroll through the hero to 0–1 (--p) and an altitude readout.
+  const hero = document.querySelector<HTMLElement>("[data-ascent]");
+  const alt = hero?.querySelector<HTMLElement>("[data-alt]");
+  if (hero && alt) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const set = (p: number) => {
+      hero.style.setProperty("--p", p.toFixed(4));
+      alt.textContent = `${String(Math.round(p * 400)).padStart(3, "0")} FT`;
+    };
+    if (reduce) {
+      set(1);
+    } else {
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const travel = hero.offsetHeight - window.innerHeight;
+        const p = travel > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / travel)) : 1;
+        set(p);
+      };
+      const onScroll = () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+    }
+  }
+</script>

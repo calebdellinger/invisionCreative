@@ -1,0 +1,35 @@
+---
+import Shot from "./Shot.astro";
+import type { Shot as ShotT } from "../../data/portfolio";
+
+/** Horizontal, snap-scrolling strip of photos at a shared height, with arrow buttons. */
+const { shots, label } = Astro.props as { shots: ShotT[]; label: string };
+---
+<div class="relative" data-filmstrip>
+  <div
+    class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:thin]"
+    tabindex="0"
+    role="region"
+    aria-label={label}
+    data-track
+  >
+    {shots.map((s) => (
+      <figure class="relative h-[clamp(240px,52vh,540px)] shrink-0 snap-start overflow-hidden bg-ink-high" style={`aspect-ratio: ${s.w} / ${s.h}`}>
+        <Shot shot={s} fill sizes="(max-width: 768px) 90vw, 60vw" />
+      </figure>
+    ))}
+  </div>
+  <div class="mt-4 flex justify-end gap-2">
+    <button type="button" class="grid h-11 w-11 place-items-center border border-line-strong text-bone transition hover:border-brand hover:text-brand-bright" aria-label="Previous photos" data-prev>←</button>
+    <button type="button" class="grid h-11 w-11 place-items-center border border-line-strong text-bone transition hover:border-brand hover:text-brand-bright" aria-label="Next photos" data-next>→</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-filmstrip]").forEach((el) => {
+    const track = el.querySelector<HTMLElement>("[data-track]")!;
+    const step = () => track.clientWidth * 0.8;
+    el.querySelector("[data-prev]")!.addEventListener("click", () => track.scrollBy({ left: -step() }));
+    el.querySelector("[data-next]")!.addEventListener("click", () => track.scrollBy({ left: step() }));
+  });
+</script>

@@ -1,0 +1,26 @@
+---
+import BeforeAfter from "../BeforeAfter.astro";
+import Shot from "./Shot.astro";
+import { DEMO_COLOUR, DEMO_MONO, DEMO_ROLL, shotSrc } from "../../data/portfolio";
+/** Colour-vs-mono slider over one frame, then the rest of the shoot as hover-to-widen panels. */
+---
+<BeforeAfter
+  before={shotSrc(DEMO_COLOUR)}
+  after={shotSrc(DEMO_MONO)}
+  beforeAlt={DEMO_COLOUR.alt}
+  afterAlt={DEMO_MONO.alt}
+  beforeLabel="Colour"
+  afterLabel="Mono"
+  aspect="16 / 9"
+/>
+<div class="group/acc mt-4 grid grid-cols-2 gap-3 lg:flex lg:h-[26rem]" role="list" aria-label="More frames from the demolition shoot">
+  {DEMO_ROLL.map((s, i) => (
+    <div
+      role="listitem"
+      tabindex="0"
+      class={`relative col-span-1 aspect-[4/3] overflow-hidden bg-ink-high outline-none transition-[flex-grow] duration-500 ease-out first:col-span-2 focus-visible:ring-2 focus-visible:ring-brand lg:aspect-auto lg:flex-1 lg:hover:flex-[4] lg:focus:flex-[4] ${i === 0 ? "lg:flex-[4] lg:group-hover/acc:flex-1" : ""}`}
+    >
+      <Shot shot={s} fill sizes="(max-width: 1024px) 50vw, 60vw" />
+    </div>
+  ))}
+</div>

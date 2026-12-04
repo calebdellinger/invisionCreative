@@ -3,14 +3,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import ButtonLink from "../../components/ButtonLink.astro";
 ---
-<BaseLayout title="Thanks">
+<BaseLayout title="Thanks" noindex>
   <meta name="robots" content="noindex" slot="head" />
   <PageHero
     eyebrow="Received"
     title={["Thanks —", "we’re on it."]}
     intro="You’ll hear back within one business day with next steps and a few questions about the site."
   >
-    <ButtonLink href="/work" slot="actions" variant="ghost">See the work</ButtonLink>
+    <ButtonLink href="/services/photography" slot="actions" variant="ghost">See the work</ButtonLink>
   </PageHero>
   <div class="pb-24"></div>
 </BaseLayout>

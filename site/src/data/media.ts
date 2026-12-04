@@ -73,7 +73,9 @@ export const MEDIA: Record<string, MediaSlot> = {
     aspect: "4 / 5",
     shot: "Operator in the cab or crew mid-task, shallow depth of field",
     grade: "warm-daylight",
-    alt: "Equipment operator at work",
+    alt: "Excavator operator loading a dump trailer from a pile of broken concrete",
+    src: "/media/loadingTruck-864.jpg",
+    srcset: "/media/loadingTruck-864.jpg 864w, /media/loadingTruck-1728.jpg 1728w",
   },
   /* homePageVideo4_5.mp4, centre-cropped to 4:5 (864×1080), audio dropped, ≈ 4.4 MB. */
   "home.svc.video": {
@@ -85,47 +87,51 @@ export const MEDIA: Record<string, MediaSlot> = {
     src: "/media/home-services.mp4",
     poster: "/media/home-services-poster.jpg",
   },
-  "home.svc.3d": {
-    type: "video",
-    aspect: "4 / 5",
-    shot: "6s screen recording orbiting a Gaussian splat or point cloud",
-    grade: "neutral-screen",
-    alt: "3D scan of a jobsite",
-  },
-  "home.svc.ai": {
+  /* DJI top-down of a roof tear-off, centre-cropped to 4:5. */
+  "home.svc.drone": {
     type: "photo",
     aspect: "4 / 5",
-    shot: "Real report or dashboard on a tablet, held on site",
+    shot: "Top-down drone frame of an active site",
     grade: "warm-daylight",
-    alt: "Progress report on a tablet at a jobsite",
-  },
-  "home.work.dirt-work": {
-    type: "photo",
-    aspect: "3 / 2",
-    shot: "Best frame from the Dirt Work album — excavator mid-swing, dust in the light",
-    grade: "warm-daylight",
-    alt: "Excavation project",
-  },
-  "home.work.concrete": {
-    type: "photo",
-    aspect: "3 / 2",
-    shot: "Best frame from the Concrete album — the pour or finishing crew",
-    grade: "warm-daylight",
-    alt: "Concrete pour",
-  },
-  "home.work.roofing": {
-    type: "photo",
-    aspect: "3 / 2",
-    shot: "Best frame from the Roofing album — crew on the roof, horizon visible",
-    grade: "warm-daylight",
-    alt: "Roofing crew at work",
+    alt: "Top-down drone photo of a roofing crew stripping a house between neighbouring roofs",
+    src: "/media/aerial-topdown-4x5.jpg",
   },
   "home.cta": {
     type: "photo",
     aspect: "21 / 9",
-    shot: "End-of-day wide: equipment parked, crew silhouettes, sky still lit",
-    grade: "blue-hour",
-    alt: "Jobsite at dusk",
+    shot: "Wide aerial over an active site",
+    grade: "warm-daylight",
+    alt: "Aerial view of a roofing crew working on a house in a tree-lined neighbourhood",
+    src: "/media/aerial-roofline-2400.jpg",
+    srcset: "/media/aerial-roofline-1200.jpg 1200w, /media/aerial-roofline-2400.jpg 2400w",
+  },
+  /* Demolition shoot, 17 Jun 2026 — originals in archive/media/ (too big for public/), web sizes in /media/portfolio/. */
+  "home.field.bucket": {
+    type: "photo",
+    aspect: "3 / 2",
+    shot: "Low-angle bucket close-up, operator in cab",
+    grade: "warm-daylight",
+    alt: "Low-angle view of a CAT excavator bucket resting on broken concrete, operator in the cab",
+    src: "/media/portfolio/20260617-6f4a0050-1600.jpg",
+    srcset: "/media/portfolio/20260617-6f4a0050-800.jpg 800w, /media/portfolio/20260617-6f4a0050-1600.jpg 1600w",
+  },
+  "home.field.storefront": {
+    type: "photo",
+    aspect: "3 / 2",
+    shot: "Wide-angle excavator against the building",
+    grade: "editorial-mono",
+    alt: "Black-and-white wide-angle photo of an excavator clearing concrete beside a retail building",
+    src: "/media/portfolio/20260617-6f4a0055-1600.jpg",
+    srcset: "/media/portfolio/20260617-6f4a0055-800.jpg 800w, /media/portfolio/20260617-6f4a0055-1600.jpg 1600w",
+  },
+  "home.field.reach": {
+    type: "photo",
+    aspect: "3 / 2",
+    shot: "Boom at full reach over the rubble pile",
+    grade: "editorial-mono",
+    alt: "Monochrome photo of an excavator arm reaching over a pile of demolished concrete slabs",
+    src: "/media/portfolio/20260617-6f4a0159-1600.jpg",
+    srcset: "/media/portfolio/20260617-6f4a0159-800.jpg 800w, /media/portfolio/20260617-6f4a0159-1600.jpg 1600w",
   },
 
   /* ---------- SERVICES ---------- */
@@ -134,7 +140,9 @@ export const MEDIA: Record<string, MediaSlot> = {
     aspect: "9 / 16",
     shot: "A real vertical reel cut from a client shoot (15–30s)",
     grade: "warm-daylight",
-    alt: "Vertical social video from a jobsite shoot",
+    alt: "Vertical social reel of a roofing crew installing shingles",
+    src: "/media/vertical-pnw-roofing.mp4",
+    poster: "/media/vertical-pnw-roofing-poster.jpg",
   },
 
   /* ---------- PHOTOGRAPHY ---------- */
@@ -144,9 +152,18 @@ export const MEDIA: Record<string, MediaSlot> = {
     shot: "Wide establishing shot of a project at golden hour",
     grade: "warm-daylight",
     alt: "Roofing crew installing new shingles on a residential home with conveyor lift and debris container",
-    src: "/photography_servicePage/20260417-DJI_20260417164259_0074_D.JPG",
+    src: "/media/drone-roof-crew-2400.jpg",
+    srcset: "/media/drone-roof-crew-1200.jpg 1200w, /media/drone-roof-crew-2400.jpg 2400w",
   },
-  "photo.grid.progress": { type: "photo", aspect: "3 / 2", shot: "Progress: same angle, mid-build", grade: "warm-daylight", alt: "Construction progress" },
+  "photo.grid.progress": {
+    type: "photo",
+    aspect: "16 / 9",
+    shot: "Progress: same angle, mid-build",
+    grade: "warm-daylight",
+    alt: "Roofing crew mid tear-off, seen from a drone above the street",
+    src: "/media/aerial-roofline-1200.jpg",
+    srcset: "/media/aerial-roofline-1200.jpg 1200w, /media/aerial-roofline-2400.jpg 2400w",
+  },
   "photo.grid.crew": { type: "photo", aspect: "4 / 5", shot: "Crew portrait — natural, on site, PPE on", grade: "warm-daylight", alt: "Crew portrait" },
   "photo.grid.detail": {
     type: "photo",
@@ -160,8 +177,32 @@ export const MEDIA: Record<string, MediaSlot> = {
       "https://photos.smugmug.com/IDEAL-Homes/i-JFdr97z/0/Kv9wQG7X9kDkcdjLWCNxFksLd54rTKhPdXrRRXPFh/X3/BW_Plans_macro-2-X3.jpg 1600w, " +
       "https://photos.smugmug.com/IDEAL-Homes/i-JFdr97z/0/NHvbGBcRndQqBrBwBNHhZtL3CWKcNTtZsb4xZcmV6/X4/BW_Plans_macro-2-X4.jpg 2048w",
   },
-  "photo.grid.equipment": { type: "photo", aspect: "3 / 2", shot: "Equipment hero shot, low angle", grade: "warm-daylight", alt: "Heavy equipment" },
-  "photo.grid.aerial": { type: "photo", aspect: "3 / 2", shot: "Top-down drone frame showing site layout", grade: "warm-daylight", alt: "Aerial view of the site" },
+  "photo.grid.equipment": {
+    type: "photo",
+    aspect: "4 / 5",
+    shot: "Equipment hero shot, low angle",
+    grade: "warm-daylight",
+    alt: "Excavator working a pile of broken concrete under a clear sky",
+    src: "/media/loadingTruck-864.jpg",
+    srcset: "/media/loadingTruck-864.jpg 864w, /media/loadingTruck-1728.jpg 1728w",
+  },
+  "photo.grid.aerial": {
+    type: "photo",
+    aspect: "16 / 9",
+    shot: "Top-down drone frame showing site layout",
+    grade: "warm-daylight",
+    alt: "Top-down drone photo of a roof tear-off between neighbouring houses",
+    src: "/media/aerial-topdown-1200.jpg",
+    srcset: "/media/aerial-topdown-1200.jpg 1200w, /media/aerial-topdown-2400.jpg 2400w",
+  },
+  "photo.grid.night": {
+    type: "photo",
+    aspect: "4 / 5",
+    shot: "Night work under lights",
+    grade: "blue-hour",
+    alt: "Overhead night shot of an excavator breaking up concrete under work lights",
+    src: "/media/home-services-poster.jpg",
+  },
   "photo.grid.finished": { type: "photo", aspect: "4 / 5", shot: "Finished project, clean site, client-ready", grade: "warm-daylight", alt: "Completed project" },
 
   /* ---------- VIDEO ---------- */
@@ -173,8 +214,36 @@ export const MEDIA: Record<string, MediaSlot> = {
     alt: "Drone footage of a jobsite",
     src: "https://photos.smugmug.com/RebiuldWeb/i-ZnVBKGh/0/KQ9wsS75zkbfrQTHZvKhB27CZGDCLw7MWMGQD96CT/1920/DJI_20250602130614_0246_D-1920.mp4",
   },
-  "video.fmt.recruiting": { type: "video", aspect: "16 / 9", shot: "Poster from a 60–90s recruiting / company film", grade: "warm-daylight", alt: "Recruiting film still" },
-  "video.fmt.timelapse": { type: "video", aspect: "16 / 9", shot: "Progress timelapse, fixed camera, groundbreak → close-out", grade: "warm-daylight", alt: "Construction timelapse" },
+  /* "LoadingTruck - Trim" re-encoded: 1920px H.264, no audio, ~4.9 MB. */
+  "video.fmt.recruiting": {
+    type: "video",
+    aspect: "16 / 9",
+    shot: "Clip from a 60–90s recruiting / company film",
+    grade: "editorial-mono",
+    alt: "Black-and-white clip of an excavator loading a dump truck",
+    src: "/media/loading-truck-1920.mp4",
+    poster: "/media/loading-truck-poster.jpg",
+  },
+  /* LoadingTrucks.mp4 re-encoded: 1920px H.264, audio dropped (plays muted on loop), ~9.8 MB. */
+  "video.band.loading": {
+    type: "video",
+    aspect: "16 / 9",
+    shot: "Excavator loading broken concrete into a dump truck, colour",
+    grade: "warm-daylight",
+    alt: "Yellow excavator loading broken concrete into a dump truck",
+    src: "/media/loading-trucks-color-1920.mp4",
+    poster: "/media/loading-trucks-color-poster.jpg",
+  },
+  "video.fmt.timelapse": {
+    type: "video",
+    aspect: "16 / 9",
+    shot: "Progress timelapse, fixed camera, groundbreak → close-out",
+    grade: "warm-daylight",
+    alt: "Overhead drone timelapse of an excavator loading broken concrete into a dump truck",
+    src: "/media/hero-1920.mp4",
+    srcMobile: "/media/hero-1280.mp4",
+    poster: "/media/hero-poster.jpg",
+  },
   /* PNW Platinum Roofing reel (pnwRoofing.mp4): 720×1280 H.264, audio dropped since tiles play muted. */
   "video.fmt.vertical": {
     type: "video",
@@ -187,20 +256,51 @@ export const MEDIA: Record<string, MediaSlot> = {
   },
   "video.fmt.testimonial": { type: "video", aspect: "16 / 9", shot: "Client or owner on camera, site behind them", grade: "warm-daylight", alt: "Client testimonial still" },
 
-  /* ---------- 3D / AI ---------- */
-  "3d.ortho": {
-    type: "photo",
+  /* ---------- DRONE ---------- */
+  "drone.hero": {
+    type: "video",
     aspect: "16 / 9",
-    shot: "Screenshot: orthomosaic or coloured point cloud of a real site",
-    grade: "neutral-screen",
-    alt: "Orthomosaic of a jobsite",
+    shot: "Drone flyover of an active site",
+    grade: "warm-daylight",
+    alt: "Overhead drone timelapse of an excavator loading broken concrete into a dump truck",
+    src: "/media/hero-1920.mp4",
+    srcMobile: "/media/hero-1280.mp4",
+    poster: "/media/hero-poster.jpg",
   },
-  "ai.hero": {
+  "drone.night": {
+    type: "video",
+    aspect: "4 / 5",
+    shot: "Night flight over work under lights",
+    grade: "blue-hour",
+    alt: "Overhead night drone shot of an excavator breaking up concrete under work lights",
+    src: "/media/home-services.mp4",
+    poster: "/media/home-services-poster.jpg",
+  },
+  "drone.topdown": {
+    type: "photo",
+    aspect: "4 / 5",
+    shot: "Top-down frame",
+    grade: "warm-daylight",
+    alt: "Top-down drone photo of a roof tear-off between neighbouring houses",
+    src: "/media/aerial-topdown-4x5.jpg",
+  },
+  "drone.oblique": {
     type: "photo",
     aspect: "16 / 9",
-    shot: "Screenshot: a real output — auto-drafted daily log or searchable photo archive",
-    grade: "neutral-screen",
-    alt: "AI-generated progress report",
+    shot: "Oblique aerial showing the job in context",
+    grade: "warm-daylight",
+    alt: "Aerial view of a roofing crew working on a house in a tree-lined neighbourhood",
+    src: "/media/aerial-roofline-2400.jpg",
+    srcset: "/media/aerial-roofline-1200.jpg 1200w, /media/aerial-roofline-2400.jpg 2400w",
+  },
+  "drone.low": {
+    type: "photo",
+    aspect: "16 / 9",
+    shot: "Low hover at roof height",
+    grade: "warm-daylight",
+    alt: "Drone shot at roof height of two roofers working on a ridge",
+    src: "/media/drone-roof-crew-2400.jpg",
+    srcset: "/media/drone-roof-crew-1200.jpg 1200w, /media/drone-roof-crew-2400.jpg 2400w",
   },
 
   /* ---------- WORK COVERS ---------- */
@@ -208,6 +308,44 @@ export const MEDIA: Record<string, MediaSlot> = {
   "work.cover.concrete": { type: "photo", aspect: "3 / 2", shot: "Concrete cover", grade: "warm-daylight", alt: "Concrete project" },
   "work.cover.demo": { type: "photo", aspect: "3 / 2", shot: "Demolition cover", grade: "warm-daylight", alt: "Demolition project" },
   "work.cover.roofing": { type: "photo", aspect: "3 / 2", shot: "Roofing cover", grade: "warm-daylight", alt: "Roofing project" },
+
+  /* ---------- LOCATIONS (one photo per state page — see src/data/locations.ts) ---------- */
+  "locations.washington": {
+    type: "photo",
+    aspect: "3 / 2",
+    shot: "Finished residential or commercial exterior — Washington project",
+    grade: "warm-daylight",
+    alt: "Paver walkway between two new townhomes with mint-green doors",
+    src: "/media/portfolio/20251210-hbuilds-seattle-21-1600.jpg",
+    srcset: "/media/portfolio/20251210-hbuilds-seattle-21-800.jpg 800w, /media/portfolio/20251210-hbuilds-seattle-21-1600.jpg 1600w",
+  },
+  "locations.oregon": {
+    type: "photo",
+    aspect: "3 / 2",
+    shot: "Trade crew at work — Oregon project",
+    grade: "warm-daylight",
+    alt: "Roofer nailing shingles with a pneumatic nailer",
+    src: "/media/portfolio/pnw-platinum-roofing-12-1600.jpg",
+    srcset: "/media/portfolio/pnw-platinum-roofing-12-800.jpg 800w, /media/portfolio/pnw-platinum-roofing-12-1600.jpg 1600w",
+  },
+  "locations.idaho": {
+    type: "photo",
+    aspect: "3 / 2",
+    shot: "Heavy equipment or fleet on an active site — Idaho project",
+    grade: "warm-daylight",
+    alt: "Roll-off truck with headlights on, yellow dumpster loaded, excavators behind",
+    src: "/media/portfolio/20251220-captainhook-newtruck-32-1600.jpg",
+    srcset: "/media/portfolio/20251220-captainhook-newtruck-32-800.jpg 800w, /media/portfolio/20251220-captainhook-newtruck-32-1600.jpg 1600w",
+  },
+  "locations.alaska": {
+    type: "photo",
+    aspect: "3 / 2",
+    shot: "Waterfront or remote heavy-civil site — Alaska project",
+    grade: "warm-daylight",
+    alt: "Orange-boom excavator working a rubble pile at a waterfront site",
+    src: "/media/portfolio/demo-2-1600.jpg",
+    srcset: "/media/portfolio/demo-2-800.jpg 800w, /media/portfolio/demo-2-1600.jpg 1600w",
+  },
 
   /* ---------- ABOUT / CONTACT ---------- */
   "about.portrait": {
@@ -223,6 +361,8 @@ export const MEDIA: Record<string, MediaSlot> = {
     aspect: "4 / 5",
     shot: "Site walkthrough with a client — hard hats, plans in hand",
     grade: "warm-daylight",
-    alt: "Site walkthrough",
+    alt: "Excavator working a pile of broken concrete under a clear sky",
+    src: "/media/loadingTruck-864.jpg",
+    srcset: "/media/loadingTruck-864.jpg 864w, /media/loadingTruck-1728.jpg 1728w",
   },
 };

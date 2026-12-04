@@ -26,3 +26,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Large media uploaded to R2 (npm run media:upload) — too big for git/static assets
+r2-media/*
+!r2-media/README.md
+
+# local command logs
+*.log

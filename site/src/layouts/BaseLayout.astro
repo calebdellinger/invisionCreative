@@ -2,7 +2,10 @@
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { SITE } from "../data/site";
+import { SITE, SERVICES } from "../data/site";
+import { STATES } from "../data/locations";
+
+export type Crumb = { name: string; path: string };
 
 type Props = {
   /** Page title; the site name is appended. Omit on the home page. */
@@ -10,29 +13,108 @@ type Props = {
   description?: string;
   /** Hide header/footer (e.g. the 404 page). */
   bare?: boolean;
+  /** Social share image (path or URL), 1200×630. Defaults to /og/default.jpg. */
+  image?: string;
+  /** Keep this page out of search results (thank-you / error pages). */
+  noindex?: boolean;
+  /** Breadcrumb trail after "Home". Defaults to one built from the URL. */
+  breadcrumbs?: Crumb[];
+  /** Extra JSON-LD objects for this page (Service, FAQPage, …). */
+  schema?: Record<string, unknown>[];
 };
 
-const { title, description = SITE.description, bare = false } = Astro.props as Props;
+const {
+  title,
+  description = SITE.description,
+  bare = false,
+  image = "/og/default.jpg",
+  noindex = false,
+  breadcrumbs,
+  schema = [],
+} = Astro.props as Props;
 const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
 // Pages build as about.html / index.html (build.format "file"), so strip that
 // to get the clean public URL (/about, /).
 const cleanPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
 const canonical = new URL(cleanPath, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
 
 /*
- * Runs before first paint so a saved light-mode choice never flashes dark.
- * Dark is the default for new visitors (brand look), regardless of OS setting.
+ * Structured data (JSON-LD) on every page: who the business is, what it does
+ * and where. Search engines and AI answer engines read this to describe and
+ * cite the site, so it stays factual — only details that are on the page.
  */
-const THEME_SCRIPT = `try{if(localStorage.getItem("ic-theme")==="light"){document.documentElement.dataset.theme="light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#ffffff")}}catch(e){}`;
+const BUSINESS_ID = `${SITE.url}/#business`;
+const sameAs = Object.values(SITE.social).filter(Boolean);
+const business = {
+  "@type": "ProfessionalService",
+  "@id": BUSINESS_ID,
+  name: SITE.name,
+  url: SITE.url,
+  email: SITE.email,
+  ...(SITE.phone ? { telephone: SITE.phone } : {}),
+  description: SITE.description,
+  slogan: SITE.tagline,
+  logo: `${SITE.url}/brand/InvisionCreative_Logo-logo_dark.svg`,
+  image: `${SITE.url}/og/default.jpg`,
+  areaServed: STATES.map((s) => ({ "@type": "State", name: s.name })),
+  knowsAbout: ["Construction photography", "Construction video", "Construction progress documentation", "Recruiting video", "Timelapse video"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Construction media services",
+    itemListElement: SERVICES.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: `Construction ${s.title.toLowerCase()}`, url: `${SITE.url}${s.href}`, description: s.blurb },
+    })),
+  },
+  ...(sameAs.length ? { sameAs } : {}),
+};
+const website = {
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  inLanguage: "en-US",
+  publisher: { "@id": BUSINESS_ID },
+};
+
+// Breadcrumbs: Home › Services › Photography etc. Built from the URL unless a page passes its own.
+const SECTION_NAMES: Record<string, string> = { services: "Services", locations: "Locations", contact: "Contact" };
+const segments = cleanPath.split("/").filter(Boolean);
+const crumbs: Crumb[] =
+  breadcrumbs ??
+  segments.map((seg, i) => {
+    const path = `/${segments.slice(0, i + 1).join("/")}`;
+    const last = i === segments.length - 1;
+    return { name: last ? (title ?? seg) : (SECTION_NAMES[seg] ?? seg), path };
+  });
+const breadcrumbList =
+  crumbs.length > 0
+    ? {
+        "@type": "BreadcrumbList",
+        itemListElement: [{ name: "Home", path: "/" }, ...crumbs].map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.name,
+          item: new URL(c.path, SITE.url).href,
+        })),
+      }
+    : null;
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [business, website, ...(breadcrumbList && !bare ? [breadcrumbList] : []), ...schema],
+};
 ---
 <!doctype html>
-<html lang="en" class="h-full">
+<html lang="en-US" class="h-full" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0b0a" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -40,13 +122,21 @@ const THEME_SCRIPT = `try{if(localStorage.getItem("ic-theme")==="light"){documen
     <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
 
-    <script is:inline set:html={THEME_SCRIPT} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+
     <slot name="head" />
   </head>
   <body class="relative flex min-h-full flex-col">

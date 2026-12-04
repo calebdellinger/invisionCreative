@@ -1,0 +1,8 @@
+---
+/** Minimal heading for gallery sections: a small label and one line. Pages show more than they tell. */
+const { eyebrow, title, class: className = "" } = Astro.props as { eyebrow: string; title: string; class?: string };
+---
+<div class={`flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 ${className}`}>
+  <h2 class="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold uppercase leading-none text-bone">{title}</h2>
+  <p class="label text-subtle">{eyebrow}</p>
+</div>

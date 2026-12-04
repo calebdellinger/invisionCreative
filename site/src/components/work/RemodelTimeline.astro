@@ -1,0 +1,25 @@
+---
+import Shot from "./Shot.astro";
+import { REMODEL } from "../../data/portfolio";
+/** A remodel in four phases down a rail — number and name only, the photos do the talking. */
+---
+<ol class="border-l border-line-strong">
+  {REMODEL.map((p) => (
+    <li class="relative grid gap-6 pb-14 pl-6 last:pb-0 sm:pl-10 lg:grid-cols-12">
+      <span class="absolute -left-[7px] top-1 h-3.5 w-3.5 rounded-full border-2 border-ink bg-brand" aria-hidden="true"></span>
+      <div class="lg:col-span-2">
+        <div class="flex items-baseline gap-3 lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:block">
+          <p class="font-display text-4xl font-extrabold text-brand lg:text-5xl">{p.n}</p>
+          <h3 class="font-display text-lg font-bold uppercase text-bone lg:mt-2">{p.title}</h3>
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-6 lg:col-span-10">
+        {p.shots.map(({ shot, span }) => (
+          <div class={`relative overflow-hidden ${span}`}>
+            <Shot shot={shot} sizes="(max-width: 640px) 100vw, 50vw" class="sm:h-full sm:object-cover" />
+          </div>
+        ))}
+      </div>
+    </li>
+  ))}
+</ol>

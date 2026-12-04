@@ -1,0 +1,80 @@
+---
+import { clipPoster, clipSrc, type Clip } from "../../data/portfolio";
+
+/**
+ * Muted looping clip that only plays while on screen (and never with reduced motion).
+ * Clips with `sound` get a toggle so visitors can opt in to the audio.
+ */
+type Props = { clip: Clip; class?: string; fill?: boolean; rounded?: string };
+const { clip, class: className = "", fill = false, rounded = "" } = Astro.props as Props;
+---
+<div
+  class={`${fill ? "absolute inset-0" : "relative w-full"} overflow-hidden bg-ink-high ${rounded} ${className}`}
+  style={fill ? undefined : `aspect-ratio: ${clip.w} / ${clip.h}`}
+  data-loop-video
+>
+  <video
+    class="absolute inset-0 h-full w-full object-cover"
+    src={clipSrc(clip)}
+    poster={clipPoster(clip)}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-label={clip.alt}
+  ></video>
+  {clip.sound && (
+    <button
+      type="button"
+      class="label absolute bottom-3 right-3 z-10 inline-flex items-center gap-2 rounded-full bg-black/65 px-3 py-2 text-[10px] text-white backdrop-blur transition hover:bg-black/80"
+      aria-pressed="false"
+      data-sound
+    >
+      <span aria-hidden="true" data-icon>🔇</span><span data-text>Sound off</span>
+    </button>
+  )}
+</div>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && !reduce) v.play().catch(() => {});
+        else if (!e.isIntersecting) v.pause();
+      }
+    },
+    { threshold: 0.25 },
+  );
+
+  document.querySelectorAll<HTMLElement>("[data-loop-video]").forEach((wrap) => {
+    const v = wrap.querySelector("video")!;
+    io.observe(v);
+    document.addEventListener("iv:sound", (e) => {
+      if ((e as CustomEvent).detail === wrap || v.muted) return;
+      v.muted = true;
+      const b = wrap.querySelector<HTMLButtonElement>("[data-sound]");
+      if (b) set(b, false);
+    });
+    const btn = wrap.querySelector<HTMLButtonElement>("[data-sound]");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const turnOn = v.muted;
+      if (turnOn) {
+        // Only one clip talks at a time (the video page's reel player listens too).
+        document.dispatchEvent(new CustomEvent("iv:sound", { detail: wrap }));
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      }
+      v.muted = !turnOn;
+      set(btn, turnOn);
+    });
+  });
+
+  function set(b: HTMLButtonElement, on: boolean) {
+    b.setAttribute("aria-pressed", String(on));
+    b.querySelector("[data-icon]")!.textContent = on ? "🔊" : "🔇";
+    b.querySelector("[data-text]")!.textContent = on ? "Sound on" : "Sound off";
+  }
+</script>

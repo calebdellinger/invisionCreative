@@ -1,0 +1,27 @@
+---
+import Shot from "./Shot.astro";
+import { ROOF } from "../../data/portfolio";
+/** Roofing stills: a wide lead, a pair, and an even row of six. */
+const lead = ROOF[4];
+const pair = [ROOF[0], ROOF[6]];
+const row = [1, 2, 3, 5, 7, 8].map((i) => ROOF[i]);
+---
+<div class="grid gap-4 lg:grid-cols-12">
+  <div class="relative aspect-[3/2] overflow-hidden lg:col-span-8">
+    <Shot shot={lead} fill sizes="(max-width: 1024px) 100vw, 66vw" />
+  </div>
+  <div class="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1">
+    {pair.map((s) => (
+      <div class="relative aspect-[4/3] overflow-hidden lg:aspect-auto">
+        <Shot shot={s} fill sizes="(max-width: 1024px) 50vw, 33vw" />
+      </div>
+    ))}
+  </div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+  {row.map((s) => (
+    <div class="group relative aspect-[4/5] overflow-hidden">
+      <Shot shot={s} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" class="transition-transform duration-700 group-hover:scale-105" />
+    </div>
+  ))}
+</div>

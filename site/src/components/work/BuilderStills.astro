@@ -1,0 +1,25 @@
+---
+import Shot from "./Shot.astro";
+import { BUILDER } from "../../data/portfolio";
+/** Finished interiors: one tall-ish lead with a stacked pair, then a wide pair. */
+const [lead, a, b, c, d] = BUILDER;
+---
+<div class="grid gap-4 lg:grid-cols-12">
+  <div class="relative aspect-[3/2] overflow-hidden lg:col-span-7 lg:aspect-auto">
+    <Shot shot={lead} fill sizes="(max-width: 1024px) 100vw, 58vw" />
+  </div>
+  <div class="grid grid-cols-2 gap-4 lg:col-span-5 lg:grid-cols-1">
+    {[a, b].map((s) => (
+      <div class="relative aspect-[16/10] overflow-hidden">
+        <Shot shot={s} fill sizes="(max-width: 1024px) 50vw, 42vw" />
+      </div>
+    ))}
+  </div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-4">
+  {[c, d].map((s) => (
+    <div class="relative aspect-video overflow-hidden">
+      <Shot shot={s} fill sizes="50vw" />
+    </div>
+  ))}
+</div>

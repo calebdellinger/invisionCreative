@@ -4,15 +4,17 @@
 export const SITE = {
   name: "Invision Creative",
   url: "https://invisioncreative.io",
-  tagline: "Photo, video & 3D for construction",
+  tagline: "Photo, video & drone for construction",
   description:
-    "Construction photography, video, drone and 3D scanning — plus the AI that puts your jobsite media to work. Proof of work for contractors who want to win the next bid.",
+    "Construction photography, video and drone. Proof of work for contractors who want to win the next bid.",
   email: "hello@invisioncreative.io",
   /** Leave blank to hide. */
   phone: "",
   /** Service area shown in footer + structured data. */
   region: "Pacific Northwest",
-  marketingUrl: "https://invisionmarketing.io/",
+  // Sister agency is hidden for now — uncomment here and in SiteFooter.astro
+  // and services/social-media.astro to bring the cross-link back.
+  // marketingUrl: "https://invisionmarketing.io/",
   /** Paste full profile URLs; blank entries are hidden. */
   social: {
     instagram: "",
@@ -29,9 +31,22 @@ export const SITE = {
   heroHeadline: ["Proof", "of work."],
 } as const;
 
+/**
+ * Large media (anything over Cloudflare's 25 MiB static-asset limit) lives in
+ * an R2 bucket served from its own subdomain, not in /public. Files waiting to
+ * upload sit in site/r2-media/ — run `npm run media:upload` after adding one.
+ * Override the base with PUBLIC_MEDIA_CDN in .env (see .env.example).
+ */
+export const MEDIA_CDN = (import.meta.env.PUBLIC_MEDIA_CDN || "https://media.invisioncreative.io").replace(/\/$/, "");
+export const cdn = (file: string) => `${MEDIA_CDN}/${file.replace(/^\//, "")}`;
+
 export const NAV = [
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
+  { href: "/services/photography", label: "Photo" },
+  { href: "/services/videography", label: "Video" },
+  // Drone page is hidden for now (see src/pages/services/_drone.astro).
+  // { href: "/services/drone", label: "Drone" },
+  // Work page is hidden for now (see src/pages/work/_index.astro).
+  // { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -64,33 +79,26 @@ export const SERVICES: ServiceSummary[] = [
       "Short films that show scale and craft — recruiting videos, progress timelapses, owner updates and vertical cuts from the same shoot day.",
     mediaSlot: "home.svc.video",
   },
-  {
-    slug: "3d-scanning",
-    href: "/services/3d-scanning",
-    title: "Drone & 3D Scanning",
-    short: "Splats, orthomosaics, volumes",
-    blurb:
-      "Interactive 3D walkthroughs, aerial orthomosaics and stockpile volumes — so owners, PMs and estimators can see the site without driving to it.",
-    mediaSlot: "home.svc.3d",
-  },
-  {
-    slug: "ai-integrations",
-    href: "/services/ai-integrations",
-    title: "AI Integrations",
-    short: "Put your site media to work",
-    blurb:
-      "Practical automation built on your own photos and scans: searchable project archives, auto-drafted daily logs and progress reports.",
-    mediaSlot: "home.svc.ai",
-  },
+  // Drone service is hidden for now (page: src/pages/services/_drone.astro).
+  // Uncomment to bring it back on the home page, /services and the footer.
+  // {
+  //   slug: "drone",
+  //   href: "/services/drone",
+  //   title: "Drone",
+  //   short: "Aerial photos & flyovers",
+  //   blurb:
+  //     "Licensed aerial stills and flyover video that show scale, layout and progress — the single most-used image in a bid.",
+  //   mediaSlot: "home.svc.drone",
+  // },
 ];
 
 /** What contractors actually use the media for — drives home + services copy. */
 export const USE_CASES = [
   { title: "Win bids", body: "Proposals with real photos of real work outperform stock and renderings." },
   { title: "Recruit crews", body: "Show the equipment, the culture and the people. Good operators want to see where they'll work." },
-  { title: "Update owners", body: "Weekly visual progress without a site visit — photos, timelapse or a 3D walkthrough." },
+  { title: "Update owners", body: "Weekly visual progress without a site visit — photos, timelapse or a drone flyover." },
   { title: "Document the build", body: "Dated, organized records of every phase for claims, closeout and warranty." },
-  { title: "Fill your feed", body: "Vertical cuts and posts from the same shoot — as an add-on to a photo or video package." },
+  { title: "Fill your feed", body: "Vertical cuts and posts from the same shoot — a social add-on to any photo or video package." },
 ] as const;
 
 export const PROCESS = [

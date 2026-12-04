@@ -2,22 +2,27 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
-import FeatureGrid from "../../components/FeatureGrid.astro";
+import BeforeAfter from "../../components/BeforeAfter.astro";
 import MediaFrame from "../../components/MediaFrame.astro";
 import ButtonLink from "../../components/ButtonLink.astro";
+import Container from "../../components/Container.astro";
 import Faq from "../../components/Faq.astro";
 import Section from "../../components/Section.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
+import BuilderStills from "../../components/work/BuilderStills.astro";
+import Filmstrip from "../../components/work/Filmstrip.astro";
+import FleetTriptych from "../../components/work/FleetTriptych.astro";
+import GradeCompare from "../../components/work/GradeCompare.astro";
+import Marquee from "../../components/work/Marquee.astro";
+import RemodelTimeline from "../../components/work/RemodelTimeline.astro";
+import RoofStills from "../../components/work/RoofStills.astro";
+import ShowcaseHeading from "../../components/work/ShowcaseHeading.astro";
+import Shot from "../../components/work/Shot.astro";
+import { DEMO_SET, GROUND, HAULER } from "../../data/portfolio";
 
-const SETS = [
-  { title: "Progress sets", body: "Repeatable angles at each phase, dated and organized — for owner updates, draws and closeout.", meta: "Recurring" },
-  { title: "Crew & culture", body: "Natural portraits and action shots of your people. The images that make recruiting posts work.", meta: "Recruiting" },
-  { title: "Equipment & fleet", body: "Machines shot like the investment they are — for your site, trailers, trucks and trade shows.", meta: "Brand" },
-  { title: "Aerials", body: "Licensed drone stills showing scale, layout and access — the single most-used image in a bid.", meta: "Drone" },
-  { title: "Finished work", body: "Clean, client-ready portfolio images of completed projects, ready for proposals and awards.", meta: "Portfolio" },
-  { title: "Detail & craft", body: "Rebar, forms, finishes, connections — close-ups that prove quality to people who know what to look for.", meta: "Proof" },
-];
-
+/*
+ * The photography page is the photo gallery: one shoot per section, each laid
+ * out its own way, with as little copy as possible.
+ */
 const FAQ = [
   {
     q: "How many photos do we get from a shoot?",
@@ -40,41 +45,102 @@ const FAQ = [
     a: "Yes — monthly or per-phase visits from the same positions, so every set lines up for before/after comparisons and owner reports.",
   },
 ];
-
-const GRID = [
-  "photo.grid.progress",
-  "photo.grid.crew",
-  "photo.grid.detail",
-  "photo.grid.equipment",
-  "photo.grid.aerial",
-  "photo.grid.finished",
+import { STATES } from "../../data/locations";
+const serviceSchema = [
+  {
+    "@type": "Service",
+    "@id": "https://invisioncreative.io/services/photography#service",
+    name: "Construction photography",
+    serviceType: "Construction photography",
+    url: "https://invisioncreative.io/services/photography",
+    description: "Progress, crew, equipment, demolition, roofing and finished-project photography for contractors.",
+    provider: { "@id": "https://invisioncreative.io/#business" },
+    areaServed: STATES.map((s) => ({ "@type": "State", name: s.name })),
+  },
 ];
 ---
 <BaseLayout
+  schema={serviceSchema}
   title="Construction Photography"
-  description="Construction photography for contractors: progress sets, crew and equipment photos, aerials and finished-project portfolios for bids, recruiting and owner updates."
+  description="Construction photography for contractors: progress, crews, equipment, demolition, roofing and finished projects — real work from real job sites."
 >
   <PageHero
     eyebrow="Construction photography"
     title={["Photos that", "win bids."]}
-    intro="Real photos of your real work beat renderings and stock every time. We capture progress, people, equipment and finished projects — graded consistently, delivered fast."
+    intro="Real photos of real work. Scroll the job sites."
   >
     <ButtonLink href="/contact" slot="actions">Book a shoot</ButtonLink>
-    <ButtonLink href="/work" variant="ghost" slot="actions">See the work</ButtonLink>
+    <ButtonLink href="#work" variant="ghost" slot="actions">See the work</ButtonLink>
     <div slot="media"><MediaFrame name="photo.hero" priority /></div>
   </PageHero>
 
-  <Section>
-    <SectionHeading eyebrow="What we shoot" title="Six sets, one visit." intro="Most clients book a combination. We build the shot list around where the images will be used." />
-    <FeatureGrid items={SETS} />
+  <Section id="work" class="scroll-mt-16">
+    <ShowcaseHeading eyebrow="Waste hauling · Fleet" title="New truck, first day out." />
+    <div class="mt-8"><Filmstrip shots={HAULER} label="New truck photos — scroll sideways" /></div>
   </Section>
 
   <Section class="border-t border-line">
-    <SectionHeading eyebrow="Gallery" title="On every phase." />
-    <div class="mt-14 columns-1 gap-4 sm:columns-2 lg:columns-3">
-      {GRID.map((slot) => (
-        <div class="mb-4 break-inside-avoid"><MediaFrame name={slot} /></div>
-      ))}
+    <ShowcaseHeading eyebrow="Demolition · Drag to compare" title="Photography tailored for your website." />
+    <div class="mt-8"><GradeCompare /></div>
+  </Section>
+
+  <Section class="border-t border-line">
+    <ShowcaseHeading eyebrow="Demolition · Waterfront" title="Dust, steel and scale." />
+    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="relative aspect-[2/3] overflow-hidden">
+        <Shot shot={DEMO_SET[0]} fill sizes="(max-width: 1024px) 50vw, 25vw" />
+      </div>
+      <div class="relative aspect-[2/3] overflow-hidden lg:order-last">
+        <Shot shot={DEMO_SET[3]} fill sizes="(max-width: 1024px) 50vw, 25vw" />
+      </div>
+      <div class="col-span-2 grid gap-4 lg:grid-rows-2">
+        {[DEMO_SET[1], DEMO_SET[2]].map((s) => (
+          <div class="relative aspect-[3/2] overflow-hidden lg:aspect-auto">
+            <Shot shot={s} fill sizes="(max-width: 1024px) 100vw, 50vw" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <section class="border-t border-line py-16 sm:py-20">
+    <Container><ShowcaseHeading eyebrow="Dirt · Concrete · Finish" title="From the first trench to the last pour." /></Container>
+    <div class="mt-8"><Marquee shots={GROUND} label="Groundwork and concrete photos" /></div>
+  </section>
+
+  <Section class="border-t border-line">
+    <ShowcaseHeading eyebrow="Residential builder" title="Listing-ready on day one." />
+    <div class="mt-8"><BuilderStills /></div>
+  </Section>
+
+  <Section class="border-t border-line">
+    <ShowcaseHeading eyebrow="Remodel · Four phases" title="From plans to punch list." />
+    <div class="mt-10"><RemodelTimeline /></div>
+  </Section>
+
+  <Section class="border-t border-line">
+    <ShowcaseHeading eyebrow="Roofing" title="On the ridge line." />
+    <div class="mt-8"><RoofStills /></div>
+  </Section>
+
+  <Section class="border-t border-line">
+    <ShowcaseHeading eyebrow="Trades fleet" title="Your fleet is a billboard." />
+    <div class="mt-8"><FleetTriptych /></div>
+  </Section>
+
+  <Section class="border-t border-line bg-ink-raised">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <ShowcaseHeading eyebrow="Before & after · Drag" title="Same spot. Job done." class="lg:block lg:[&>p]:mt-4" />
+      </div>
+      <div class="mx-auto w-full max-w-md lg:col-span-6 lg:col-start-7">
+        <BeforeAfter
+          before="/media/photo-before-1600.jpg"
+          after="/media/photo-after-1600.jpg"
+          beforeAlt="Side-yard walkway covered in moss before cleanup"
+          afterAlt="The same walkway cleaned, with fresh bare soil beside it"
+        />
+      </div>
     </div>
   </Section>
 

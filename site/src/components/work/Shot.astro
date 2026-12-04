@@ -1,0 +1,19 @@
+---
+import { shotSrc, shotSrcset, type Shot } from "../../data/portfolio";
+
+/** One portfolio photo with an 800/1600 srcset. `fill` covers the parent; otherwise it keeps its own shape. */
+type Props = { shot: Shot; sizes?: string; class?: string; fill?: boolean };
+const { shot, sizes = "(max-width: 768px) 100vw, 50vw", class: className = "", fill = false } = Astro.props as Props;
+---
+<img
+  src={shotSrc(shot)}
+  srcset={shotSrcset(shot)}
+  sizes={sizes}
+  width={shot.w}
+  height={shot.h}
+  alt={shot.alt}
+  loading="lazy"
+  decoding="async"
+  draggable="false"
+  class={`${fill ? "absolute inset-0 h-full w-full object-cover" : "block h-auto w-full"} ${className}`}
+/>

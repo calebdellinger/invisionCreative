@@ -21,9 +21,8 @@
  * Invision Marketing cross-link only.
  */
 /*
- * Dark is the brand default. Light is opt-in via the header switch, which
- * sets <html data-theme="light"> (persisted in localStorage, applied before
- * paint by the inline script in layouts/BaseLayout.astro).
+ * Light mode is always on: <html data-theme="light"> is set in
+ * layouts/BaseLayout.astro. There is no theme switch.
  *
  * `.theme-dark` re-applies the dark tokens to a subtree — used for sections
  * whose text sits on photo/video (home hero, CTA band) so they stay legible
@@ -107,35 +106,6 @@ html[data-theme="light"] {
 html {
   scroll-behavior: smooth;
   background: var(--ink);
-}
-
-/* Smooth colour change when the switch is flipped (not on first paint). */
-html.theme-transition,
-html.theme-transition *,
-html.theme-transition *::before,
-html.theme-transition *::after {
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease !important;
-}
-
-/* Theme switch knob — positioned by CSS so it's correct before hydration. */
-.theme-switch-knob {
-  transform: translateX(0);
-}
-html[data-theme="light"] .theme-switch-knob {
-  transform: translateX(1.25rem);
-}
-/* Icons follow the real page theme, even inside a .theme-dark section. */
-.theme-icon-sun {
-  display: none;
-}
-html[data-theme="light"] .theme-icon-sun {
-  display: block;
-}
-html[data-theme="light"] .theme-icon-moon {
-  display: none;
 }
 
 body {
@@ -242,6 +212,48 @@ body {
   animation-delay: 0.3s;
 }
 
+/* Endless photo ticker (components/work/Marquee.astro) */
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+.marquee-track {
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Video page: blinking record light and outlined ticker type */
+@keyframes rec-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.rec-dot {
+  animation: rec-blink 1.2s steps(1) infinite;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--subtle);
+}
+
+/* Drone page: topographic contour texture (tinted by background-color) and a slow compass ring */
+.contours {
+  background-color: var(--line-strong);
+  mask: url("/brand/contours.svg") center / 1200px 800px repeat;
+  -webkit-mask: url("/brand/contours.svg") center / 1200px 800px repeat;
+}
+@keyframes compass-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: compass-spin 120s linear infinite;
+}
+
 /* FAQ disclosure marker */
 details > summary {
   list-style: none;
@@ -258,11 +270,13 @@ details[open] .faq-plus {
     scroll-behavior: auto;
   }
   .phase-progress,
-  .rise {
+  .rise,
+  .marquee-track,
+  .rec-dot,
+  .spin-slow {
     animation: none;
   }
-  html.theme-transition,
-  html.theme-transition * {
-    transition: none !important;
+  .marquee {
+    overflow-x: auto;
   }
 }

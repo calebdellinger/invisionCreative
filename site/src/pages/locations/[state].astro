@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import MediaFrame from "../../components/MediaFrame.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import Arrow from "../../components/Arrow.astro";
+import Faq from "../../components/Faq.astro";
+import Section from "../../components/Section.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { SERVICES, SITE } from "../../data/site";
+import { STATES, stateHref, type ServiceState } from "../../data/locations";
+
+export function getStaticPaths() {
+  return STATES.map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+
+const { state } = Astro.props as { state: ServiceState };
+const others = STATES.filter((s) => s.slug !== state.slug);
+const cityNames = state.cities.map((c) => c.name);
+const topCities = cityNames.slice(0, 4).join(", ");
+const url = `${SITE.url}${stateHref(state)}`;
+const slugify = (t: string) => t.toLowerCase().replace(/[’']/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+const CAPTURE = [
+  ...SERVICES.map((s) => ({ title: s.title, body: s.blurb, href: s.href })),
+  { title: "Social add-on", body: "Vertical cuts, captions and posting from the same shoot — only with a photo or video package.", href: "/services/social-media" },
+];
+
+const schema = [
+  {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: `Construction photography and video in ${state.name}`,
+    serviceType: "Construction photography and video",
+    url,
+    description: state.intro,
+    provider: { "@id": `${SITE.url}/#business` },
+    areaServed: [
+      { "@type": "State", name: state.name },
+      ...state.cities.map((c) => ({
+        "@type": "City",
+        name: c.name,
+        containedInPlace: { "@type": "AdministrativeArea", name: `${c.county}, ${state.name}` },
+      })),
+    ],
+  },
+];
+---
+<BaseLayout
+  title={`Construction Photography & Video in ${state.name}`}
+  description={`${state.summary} Progress, crew and finished-work photos and video for contractors in ${topCities} and across ${state.name}.`}
+  breadcrumbs={[
+    { name: "Locations", path: "/locations" },
+    { name: state.name, path: stateHref(state) },
+  ]}
+  schema={schema}
+>
+  <PageHero
+    eyebrow={`Locations · ${state.name}`}
+    title={["Photo & video", `in ${state.name}.`]}
+    intro={`Construction photography and video for contractors in ${state.name} — ${topCities} and the communities around them.`}
+  >
+    <ButtonLink href="/contact" slot="actions">Book a site visit</ButtonLink>
+    <ButtonLink href="/locations" variant="ghost" slot="actions">All locations</ButtonLink>
+  </PageHero>
+
+  <Section class="pt-12 sm:pt-16">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <MediaFrame name={state.mediaSlot} priority />
+      </div>
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow={`Serving ${state.name}`} title="Real work, on record." intro={state.intro} />
+      </div>
+    </div>
+  </Section>
+
+  <Section class="border-t border-line">
+    <SectionHeading
+      eyebrow="Cities"
+      title={`Where we shoot in ${state.name}.`}
+      intro={`Major cities and the ${state.countyLabel.toLowerCase()} around them. Not on the list? We cover the whole state — just ask.`}
+    />
+    <ul class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      {state.cities.map((c) => (
+        <li id={slugify(c.name)} class="scroll-mt-28 bg-ink p-7">
+          <p class="label text-subtle">{c.county}</p>
+          <h3 class="font-display mt-3 text-xl font-bold uppercase text-bone">{c.name}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{c.blurb}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section class="border-t border-line bg-ink-raised">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow={state.countyLabel} title={`${state.countyLabel} we cover.`} />
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {state.counties.map((c) => (
+            <li class="rounded-sm border border-line px-3 py-1.5 text-sm text-bone">{c}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <SectionHeading eyebrow="What we capture" title="One visit. Everything you need." />
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {CAPTURE.map((s) => (
+            <li>
+              <a href={s.href} class="group flex items-start justify-between gap-6 py-5">
+                <span>
+                  <span class="block text-lg font-medium text-bone">{s.title}</span>
+                  <span class="mt-1 block text-sm leading-relaxed text-muted">{s.body}</span>
+                </span>
+                <Arrow class="mt-2 shrink-0 text-brand-bright transition-transform group-hover:translate-x-1" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Faq items={state.faq} title={`${state.name} questions`} />
+
+  <Section class="border-t border-line">
+    <p class="label text-subtle">Also serving</p>
+    <ul class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-3">
+      {others.map((s) => (
+        <li>
+          <a href={stateHref(s)} class="group flex items-center justify-between bg-ink p-6">
+            <span class="font-display text-xl font-bold uppercase text-bone">{s.name}</span>
+            <Arrow class="text-brand-bright transition-transform group-hover:translate-x-1" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBand title={`Let’s walk your ${state.name} site.`} />
+</BaseLayout>

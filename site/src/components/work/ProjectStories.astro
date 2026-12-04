@@ -1,0 +1,245 @@
+---
+/**
+ * "Project stories" for /work — every file from the Construction Portfolio
+ * folder, each shoot told with its own layout instead of one big grid.
+ */
+import BeforeAfter from "../BeforeAfter.astro";
+import Container from "../Container.astro";
+import Section from "../Section.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Filmstrip from "./Filmstrip.astro";
+import LoopVideo from "./LoopVideo.astro";
+import Marquee from "./Marquee.astro";
+import Shot from "./Shot.astro";
+import {
+  AERIAL_FILM,
+  AERIALS,
+  BUILDER,
+  BUILDER_KITCHEN,
+  BUILDER_WALK,
+  DEMO_COLOUR,
+  DEMO_MONO,
+  DEMO_ROLL,
+  FLEET,
+  GROUND,
+  HAULER,
+  HAULER_FILM,
+  REMODEL,
+  ROOF,
+  ROOF_CLIPS,
+  shotSrc,
+} from "../../data/portfolio";
+
+/* Roofing: one lead still, a pair beneath it, and an even row of six. */
+const roofLead = ROOF[4];
+const roofPair = [ROOF[0], ROOF[6]];
+const roofRow = [1, 2, 3, 5, 7, 8].map((i) => ROOF[i]);
+const ROOF_LENGTHS = ["0:34", "0:43"];
+
+/* Staggered fleet triptych */
+const FLEET_OFFSET = ["", "sm:mt-20", "sm:mt-8"];
+---
+
+<!-- 01 · Hauler: film + snap-scrolling strip -->
+<Section>
+  <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-8">
+      <LoopVideo clip={HAULER_FILM} />
+    </div>
+    <div class="lg:col-span-4">
+      <SectionHeading
+        eyebrow="Project 01 · Waste hauling"
+        title={["New truck,", "first day out."]}
+        intro="A new roll-off truck and its bins, shot on active sites: a short film, plus the stills."
+      />
+    </div>
+  </div>
+  <div class="mt-12">
+    <Filmstrip shots={HAULER} label="New truck photos — scroll sideways" />
+  </div>
+</Section>
+
+<!-- 02 · Demolition: colour vs mono slider + contact sheet -->
+<Section class="border-t border-line">
+  <SectionHeading
+    eyebrow="Project 02 · Demolition"
+    title="Same frame, two grades."
+    intro="We grade to fit where the image will live — colour for the website, mono for print and recruiting. Drag to compare, then hover through the rest of the shoot."
+  />
+  <div class="mt-12">
+    <BeforeAfter
+      before={shotSrc(DEMO_COLOUR)}
+      after={shotSrc(DEMO_MONO)}
+      beforeAlt={DEMO_COLOUR.alt}
+      afterAlt={DEMO_MONO.alt}
+      beforeLabel="Colour"
+      afterLabel="Mono"
+      aspect="16 / 9"
+    />
+  </div>
+
+  <div class="group/acc mt-4 grid grid-cols-2 gap-3 lg:flex lg:h-[26rem]" role="list" aria-label="More frames from the demolition shoot">
+    {DEMO_ROLL.map((s, i) => (
+      <div
+        role="listitem"
+        tabindex="0"
+        class={`relative col-span-1 aspect-[4/3] overflow-hidden bg-ink-high outline-none transition-[flex-grow] duration-500 ease-out first:col-span-2 focus-visible:ring-2 focus-visible:ring-brand lg:aspect-auto lg:flex-1 lg:hover:flex-[4] lg:focus:flex-[4] ${i === 0 ? "lg:flex-[4] lg:group-hover/acc:flex-1" : ""}`}
+      >
+        <Shot shot={s} fill sizes="(max-width: 1024px) 50vw, 60vw" />
+      </div>
+    ))}
+  </div>
+</Section>
+
+<!-- Groundwork & concrete ticker, full-bleed -->
+<section class="border-t border-line py-16 sm:py-20">
+  <Container>
+    <p class="label text-brand-bright">Dirt · Concrete · Finish</p>
+    <h2 class="font-display mt-3 text-2xl font-bold uppercase text-bone sm:text-3xl">From the first trench to the last pour.</h2>
+  </Container>
+  <div class="mt-10">
+    <Marquee shots={GROUND} label="Groundwork and concrete photos" />
+  </div>
+</section>
+
+<!-- 03 · Builder: sticky film left, scrolling stills right -->
+<Section class="border-t border-line bg-ink-raised">
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="self-start lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:col-span-5">
+      <SectionHeading
+        eyebrow="Project 03 · Residential builder"
+        title={["Listing-ready", "on day one."]}
+        intro="Bright, true-colour interiors plus short walk-through clips — the media buyers and agents look at first."
+      />
+      <div class="mt-8">
+        <LoopVideo clip={BUILDER_WALK} />
+      </div>
+    </div>
+    <div class="space-y-6 lg:col-span-7">
+      <LoopVideo clip={BUILDER_KITCHEN} />
+      {BUILDER.map((s, i) => (
+        <div class={i % 2 === 0 ? "w-full" : "w-full sm:ml-auto sm:w-5/6"}>
+          <Shot shot={s} sizes="(max-width: 1024px) 100vw, 55vw" />
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<!-- 04 · Remodel: phase timeline -->
+<Section class="border-t border-line">
+  <SectionHeading
+    eyebrow="Project 04 · Remodel"
+    title="From plans to punch list."
+    intro="A remodel told in phases — the record your clients, inspectors and future bids all use."
+  />
+  <ol class="mt-14 border-l border-line-strong">
+    {REMODEL.map((p) => (
+      <li class="relative grid gap-6 pb-16 pl-6 last:pb-0 sm:pl-10 lg:grid-cols-12">
+        <span class="absolute -left-[7px] top-1 h-3.5 w-3.5 rounded-full border-2 border-ink bg-brand" aria-hidden="true"></span>
+        <div class="lg:col-span-3">
+          <div class="lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
+            <p class="font-display text-5xl font-extrabold text-brand">{p.n}</p>
+            <h3 class="font-display mt-2 text-xl font-bold uppercase text-bone">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-6 lg:col-span-9">
+          {p.shots.map(({ shot, span }) => (
+            <div class={`relative overflow-hidden ${span}`}>
+              <Shot shot={shot} sizes="(max-width: 640px) 100vw, 45vw" class="sm:h-full sm:object-cover" />
+            </div>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<!-- 05 · Roofing: two vertical pieces beside an editorial set of stills -->
+<Section class="border-t border-line bg-ink-raised">
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <SectionHeading
+        eyebrow="Project 05 · Roofing"
+        title={["Your crew,", "on camera."]}
+        intro="Short vertical pieces for social, filmed the same day as the stills."
+      />
+      <div class="mt-10 grid grid-cols-2 gap-4">
+        {ROOF_CLIPS.map((c, i) => (
+          <figure>
+            <LoopVideo clip={c} />
+            <figcaption class="mt-3 flex justify-between border-t border-line pt-3">
+              <span class="label text-subtle">Vertical · 9:16</span>
+              <span class="label text-subtle">{ROOF_LENGTHS[i]}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="grid content-start gap-4 lg:col-span-7">
+      <div class="relative aspect-[3/2] overflow-hidden">
+        <Shot shot={roofLead} fill sizes="(max-width: 1024px) 100vw, 55vw" />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        {roofPair.map((s) => (
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <Shot shot={s} fill sizes="(max-width: 1024px) 50vw, 28vw" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    {roofRow.map((s) => (
+      <div class="group relative aspect-[4/5] overflow-hidden">
+        <Shot shot={s} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" class="transition-transform duration-700 group-hover:scale-105" />
+      </div>
+    ))}
+  </div>
+</Section>
+
+<!-- 06 · Fleet: staggered triptych -->
+<Section class="border-t border-line">
+  <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+    <div class="lg:col-span-4">
+      <SectionHeading
+        eyebrow="Project 06 · Trades fleet"
+        title={["Your fleet is", "a billboard."]}
+        intro="Vans, rigs and the people who run them — shot clean enough for the website and the side of the next truck."
+      />
+    </div>
+    <div class="grid gap-6 sm:grid-cols-3 lg:col-span-8">
+      {FLEET.map((s, i) => (
+        <div class={`relative aspect-[3/4] overflow-hidden ${FLEET_OFFSET[i]}`}>
+          <Shot shot={s} fill sizes="(max-width: 640px) 100vw, 25vw" />
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<!-- 07 · From above: full-bleed drone film, then the stills -->
+<section class="theme-dark relative isolate flex min-h-[80svh] items-end overflow-hidden bg-ink" aria-label="Drone work">
+  <LoopVideo clip={AERIAL_FILM} fill class="-z-20" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-transparent"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/70 via-transparent to-transparent"></div>
+  <Container class="w-full pb-12 sm:pb-16">
+    <p class="label text-brand-bright">Project 07 · Aerial</p>
+    <h2 class="font-display mt-3 max-w-3xl text-[clamp(2.2rem,6vw,4.5rem)] font-extrabold uppercase leading-[0.9] text-bone">
+      Straight down<br />and all around.
+    </h2>
+  </Container>
+</section>
+<Section class="pt-10 sm:pt-12">
+  <div class="grid gap-4 sm:grid-cols-3 sm:grid-rows-2">
+    <div class="relative aspect-[9/16] overflow-hidden sm:row-span-2 sm:aspect-auto">
+      <Shot shot={AERIALS[0]} fill sizes="(max-width: 640px) 100vw, 33vw" />
+    </div>
+    {AERIALS.slice(1).map((s) => (
+      <div class="relative aspect-video overflow-hidden sm:col-span-2">
+        <Shot shot={s} fill sizes="(max-width: 640px) 100vw, 66vw" />
+      </div>
+    ))}
+  </div>
+</Section>

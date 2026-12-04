@@ -1,14 +1,52 @@
 ---
 /** Interactive 360° panorama (Photo Sphere Viewer). Its JS loads only on pages that use it. */
-const { panoramaPath } = Astro.props as { panoramaPath: string };
+const {
+  panoramaPath,
+  eyebrow = "360° field view",
+  title = "On the pour — before the slab",
+  hint = "Drag to look around.",
+  fullscreen = false,
+  lookDown = false,
+} = Astro.props as {
+  panoramaPath: string;
+  eyebrow?: string;
+  title?: string;
+  hint?: string;
+  fullscreen?: boolean;
+  /** Open looking straight down (nadir) instead of at the horizon. */
+  lookDown?: boolean;
+};
 ---
+{fullscreen ? (
+  <section aria-label="360 degree jobsite panorama" class="relative h-[100svh] min-h-[420px] w-full overflow-hidden bg-ink">
+    <div
+      data-panorama={panoramaPath}
+      data-look-down={lookDown ? "" : undefined}
+      class="absolute inset-0 [touch-action:none]"
+      role="application"
+      aria-label="360 degree photo viewer"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_90%_85%_at_50%_50%,transparent_55%,color-mix(in_srgb,var(--color-ink)_70%,transparent)_80%,var(--color-ink)_100%)]"
+      aria-hidden="true"
+    ></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/80 to-transparent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 px-4 pt-16 sm:px-8 sm:pt-20">
+      <p class="label text-brand-bright">{eyebrow}</p>
+      <h2 class="font-display mt-3 text-3xl font-bold uppercase text-white sm:text-5xl">{title}</h2>
+      {hint && <p class="mt-2 text-sm text-white/80">{hint}</p>}
+    </div>
+    <p class="absolute inset-x-4 bottom-4 text-sm text-red-300/90" role="alert" data-panorama-error hidden></p>
+  </section>
+) : (
 <section aria-label="360 degree concrete job site panorama">
-  <p class="label text-brand-bright">360° field view</p>
-  <h2 class="font-display mt-3 text-2xl font-bold uppercase text-bone sm:text-3xl">On the pour — before the slab</h2>
-  <p class="mt-2 text-sm text-muted">Drag to look around.</p>
+  <p class="label text-brand-bright">{eyebrow}</p>
+  <h2 class="font-display mt-3 text-2xl font-bold uppercase text-bone sm:text-3xl">{title}</h2>
+  {hint && <p class="mt-2 text-sm text-muted">{hint}</p>}
   <div class="survey mt-8 overflow-hidden border border-line bg-ink-raised">
     <div
       data-panorama={panoramaPath}
+      data-look-down={lookDown ? "" : undefined}
       class="h-[min(58vh,520px)] w-full min-h-[280px] [touch-action:none] sm:h-[min(62vh,600px)]"
       role="application"
       aria-label="360 degree photo viewer"
@@ -16,6 +54,7 @@ const { panoramaPath } = Astro.props as { panoramaPath: string };
   </div>
   <p class="mt-4 text-sm text-red-300/90" role="alert" data-panorama-error hidden></p>
 </section>
+)}
 
 <script>
   import { CONSTANTS, EquirectangularAdapter, Viewer } from "@photo-sphere-viewer/core";
@@ -72,6 +111,7 @@ const { panoramaPath } = Astro.props as { panoramaPath: string };
           "Ctrl+=": CONSTANTS.ACTIONS.ZOOM_IN,
         },
         defaultZoomLvl: 35,
+        defaultPitch: container.hasAttribute("data-look-down") ? -Math.PI / 2 : 0,
         minFov: 25,
         maxFov: 90,
         canvasBackground: "#0b0b0a",

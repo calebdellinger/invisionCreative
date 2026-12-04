@@ -26,6 +26,8 @@ if (!media) throw new Error(`MediaFrame: unknown slot "${slot}" — add it to sr
 const shape = fill ? "absolute inset-0 h-full w-full" : "relative w-full";
 const style = fill ? undefined : `aspect-ratio: ${media.aspect}`;
 const grade = GRADES[media.grade];
+// Shot briefs are a dev aid only; the live site shows a quiet empty frame instead.
+const showNotes = import.meta.env.DEV;
 ---
 {media.src && media.type === "video" ? (
   <div class={`${shape} overflow-hidden bg-ink-raised ${className}`} style={style}>
@@ -62,10 +64,10 @@ const grade = GRADES[media.grade];
     class={`${shape} survey slot-hatch overflow-hidden ${className}`}
     style={style}
     role="img"
-    aria-label={`Placeholder: ${media.alt}`}
+    aria-label={media.alt}
   >
-    {!bare && <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"></div>}
-    {!bare && (
+    {showNotes && !bare && <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"></div>}
+    {showNotes && !bare && (
       <div class="absolute left-4 top-4 flex items-center gap-2">
         <span class={`label rounded-sm px-1.5 py-0.5 text-[10px] ${media.type === "video" ? "bg-brand text-white" : "bg-bone text-ink"}`}>
           {media.type === "video" ? "▶ Video" : "Photo"}
@@ -73,7 +75,7 @@ const grade = GRADES[media.grade];
         <span class="label text-[10px] text-subtle">{media.aspect.replace(/\s/g, "")}</span>
       </div>
     )}
-    {!compact && !bare && (
+    {showNotes && !compact && !bare && (
       <div class="absolute inset-x-4 bottom-4 space-y-2">
         <p class="max-w-md text-[13px] leading-snug text-bone/90">{media.shot}</p>
         <div class="flex items-center gap-2">

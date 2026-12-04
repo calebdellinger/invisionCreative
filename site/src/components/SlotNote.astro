@@ -6,7 +6,7 @@ const { name: slot, class: className = "" } = Astro.props as { name: string; cla
 const media = MEDIA[slot];
 const grade = media && !media.src ? GRADES[media.grade] : undefined;
 ---
-{media && grade && (
+{import.meta.env.DEV && media && grade && (
   <div class={`max-w-xs border border-line bg-ink/80 p-3 text-xs text-muted backdrop-blur ${className}`}>
     <p class="label mb-1 text-brand-bright">{media.type === "video" ? "▶ Video" : "Photo"} slot · {slot}</p>
     {media.shot}

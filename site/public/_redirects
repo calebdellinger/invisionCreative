@@ -1,3 +1,10 @@
+# Work page is hidden for now — temporary redirects (302) so they can be
+# removed when it comes back. Rename src/pages/work/_*.astro to restore it.
+/work                                     /services/photography          302
+/work/*                                   /services/photography          302
+# Drone page is hidden for now (src/pages/services/_drone.astro).
+/services/drone                           /services/videography          302
+
 # Old URLs from earlier versions of the site (permanent redirects).
 # Exact paths first, then splat rules (Cloudflare matches faster this way).
 /showroom                                 /work                          301
@@ -7,9 +14,13 @@
 /services/roofing                         /work/roofing                  301
 /services/branding                        /services                      301
 /pricing                                  /contact                       301
-/services/ai-integrations/architecture    /services/ai-integrations      301
+/services/ai-integrations                 /services                      301
+/services/ai-integrations/*               /services                      301
 /internal                                 /                              301
+/services/3d-scanning                     /services/drone                301
+/services/drone-3d                        /services/drone                301
 
 /showroom/:trade                          /work/:trade                   301
 /services/social-media/*                  /services/social-media         301
 /internal/*                               /                              301
+/services/3d-scanning/*                   /services/drone                301

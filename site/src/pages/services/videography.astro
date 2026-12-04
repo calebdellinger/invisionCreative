@@ -1,34 +1,38 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
+import { cdn } from "../../data/site";
 import CtaBand from "../../components/CtaBand.astro";
 import MediaFrame from "../../components/MediaFrame.astro";
 import ButtonLink from "../../components/ButtonLink.astro";
 import Arrow from "../../components/Arrow.astro";
+import Container from "../../components/Container.astro";
 import Faq from "../../components/Faq.astro";
 import Section from "../../components/Section.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
+import ReelPlayer, { type Reel } from "../../components/video/ReelPlayer.astro";
+import LoopVideo from "../../components/work/LoopVideo.astro";
+import ShowcaseHeading from "../../components/work/ShowcaseHeading.astro";
+import { CLAWS_POV } from "../../data/portfolio";
 
-const FORMATS = [
-  {
-    slot: "video.fmt.recruiting",
-    title: "Company & recruiting films",
-    length: "60–120s",
-    body: "Show operators and tradespeople the equipment, the culture and the work. The video you send every applicant.",
-  },
-  {
-    slot: "video.fmt.timelapse",
-    title: "Progress timelapse",
-    length: "30–90s",
-    body: "Fixed cameras or repeat drone paths from groundbreak to close-out. Owners love them; so do future clients.",
-  },
-  {
-    slot: "video.fmt.testimonial",
-    title: "Client & owner testimonials",
-    length: "45–90s",
-    body: "Your clients on camera, on the site you built for them. The most persuasive thing you can put in a proposal.",
-  },
+/*
+ * The video page is a screening room: a cinematic hero playing the brand film,
+ * a director's-reel player, a format ticker and the vertical cuts on a dark band.
+ */
+const P = "/media/portfolio";
+const REEL: Reel[] = [
+  { src: `${P}/captainhook-truck.mp4`, poster: `${P}/captainhook-truck-poster.jpg`, title: "New truck, first day out", client: "Waste hauling · Launch edit", format: "16:9", length: "0:25", alt: "Edit of a new roll-off truck and yellow dumpsters on an active site" },
+  { src: "/media/loading-truck-1920.mp4", poster: "/media/loading-truck-poster.jpg", title: "Load out", client: "Recruiting film · Mono grade", format: "16:9", length: "0:07", alt: "Black-and-white clip of an excavator loading a dump truck" },
+  { src: "/media/loading-trucks-color-1920.mp4", poster: "/media/loading-trucks-color-poster.jpg", title: "Concrete haul-off", client: "Demolition · Colour", format: "16:9", length: "0:09", alt: "Yellow excavator loading broken concrete into a dump truck" },
+  { src: "/media/hero-1920.mp4", poster: "/media/hero-poster.jpg", title: "From above, sped up", client: "Progress timelapse · Drone", format: "16:9", length: "0:07", alt: "Overhead drone timelapse of an excavator loading broken concrete into a dump truck" },
+  { src: `${P}/hbuilds-kitchen-orbit.mp4`, poster: `${P}/hbuilds-kitchen-orbit-poster.jpg`, title: "Kitchen orbit", client: "Residential builder · Walk-through", format: "3:2", length: "0:09", alt: "Slow orbit around a new kitchen" },
+  { src: `${P}/hbuilds-exterior-walk.mp4`, poster: `${P}/hbuilds-exterior-walk-poster.jpg`, title: "Between the units", client: "Residential builder · Walk-through", format: "3:2", length: "0:02", alt: "Walk-through between new townhomes on a paver path" },
 ];
+
+const FEED = [
+  { kind: "Machine POV", length: "0:54" },
+  { kind: "Crew reel", length: "0:16" },
+];
+
+const TICKER = ["Brand films", "Recruiting", "Timelapse", "Walk-throughs", "Machine POV", "Vertical cuts", "Owner updates"];
 
 const FAQ = [
   {
@@ -48,51 +52,135 @@ const FAQ = [
     a: "Final edits in the formats you need (horizontal, vertical, square), licensed music, captions, and a set of raw b-roll clips for your own future use.",
   },
 ];
+import { STATES } from "../../data/locations";
+const serviceSchema = [
+  {
+    "@type": "Service",
+    "@id": "https://invisioncreative.io/services/videography#service",
+    name: "Construction video production",
+    serviceType: "Construction video production",
+    url: "https://invisioncreative.io/services/videography",
+    description: "Brand and recruiting films, timelapses, walk-throughs, machine-mounted POV and vertical cuts for contractors.",
+    provider: { "@id": "https://invisioncreative.io/#business" },
+    areaServed: STATES.map((s) => ({ "@type": "State", name: s.name })),
+  },
+];
 ---
 <BaseLayout
+  schema={serviceSchema}
   title="Construction Video"
-  description="Construction video production: recruiting films, progress timelapses, owner updates, client testimonials and vertical cuts — all from one shoot day."
+  description="Construction video production: brand and recruiting films, timelapses, walk-throughs, machine-mounted POV and vertical cuts — real work from real job sites."
 >
-  <PageHero
-    eyebrow="Construction video"
-    title={["Scale, speed", "and craft — moving."]}
-    intro="Video shows what a photo can’t: the size of the operation, the pace of the crew and the people behind the work. One shoot day becomes a library you’ll use for years."
-  >
-    <ButtonLink href="/contact" slot="actions">Plan a shoot day</ButtonLink>
-    <ButtonLink href="/work" variant="ghost" slot="actions">See the work</ButtonLink>
-    <div slot="media"><MediaFrame name="video.hero" priority /></div>
-  </PageHero>
+  <!-- Cinematic hero: the brand film plays muted behind a camera viewfinder -->
+  <section class="theme-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink" aria-label="Introduction">
+    <video
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+      src={cdn("intro-1920.mp4")}
+      poster="/media/intro-poster.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+      data-autoplay-motion
+      data-hero-bg
+    ></video>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/45 to-ink/40"></div>
 
-  <Section>
-    <SectionHeading eyebrow="Formats" title="What we make." intro="Pick what you need — most shoot days produce two or three of these." />
-    <div class="mt-14 grid gap-10 lg:grid-cols-3">
-      {FORMATS.map((f) => (
-        <article>
-          <MediaFrame name={f.slot} />
-          <p class="label mt-5 text-subtle">{f.length}</p>
-          <h3 class="mt-2 text-xl font-semibold text-bone">{f.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{f.body}</p>
-        </article>
+    <!-- Viewfinder: corners, centre cross, record light and timecode -->
+    <div class="pointer-events-none absolute inset-x-5 bottom-6 top-[calc(var(--header-height)+1rem)] -z-10 sm:inset-x-8 lg:inset-x-12" aria-hidden="true">
+      <span class="absolute left-0 top-0 h-8 w-8 border-l border-t border-white/50"></span>
+      <span class="absolute right-0 top-0 h-8 w-8 border-r border-t border-white/50"></span>
+      <span class="absolute bottom-0 left-0 h-8 w-8 border-b border-l border-white/50"></span>
+      <span class="absolute bottom-0 right-0 h-8 w-8 border-b border-r border-white/50"></span>
+      <span class="absolute left-1/2 top-1/2 h-6 w-px -translate-x-1/2 -translate-y-1/2 bg-white/40"></span>
+      <span class="absolute left-1/2 top-1/2 h-px w-6 -translate-x-1/2 -translate-y-1/2 bg-white/40"></span>
+      <div class="label absolute left-5 top-4 flex items-center gap-2 text-[10px] text-white/85">
+        <span class="rec-dot h-2 w-2 rounded-full bg-red-500"></span>REC
+      </div>
+      <div class="label absolute right-5 top-4 hidden text-[10px] text-white/85 sm:block">16:9 · 24 FPS</div>
+      <div class="label absolute bottom-4 right-5 text-[10px] tabular-nums text-white/85" data-hero-tc>00:00:00:00</div>
+    </div>
+
+    <div class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-10 pb-16 pt-[calc(var(--header-height)+5rem)] sm:px-14 lg:px-20">
+      <p class="label rise flex items-center gap-3 text-bone/80">
+        <span class="inline-block h-2 w-2 rounded-full bg-brand" aria-hidden="true"></span>
+        Construction video
+      </p>
+      <h1 class="font-display rise rise-1 mt-6 text-[clamp(2.8rem,9vw,8.5rem)] font-extrabold uppercase leading-[0.85] text-bone">
+        Scale, speed<br />and craft<span class="text-brand">.</span>
+      </h1>
+      <div class="rise rise-2 mt-10 flex flex-wrap items-center gap-4">
+        <ButtonLink href="/contact" variant="ghost">Plan a shoot day</ButtonLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- The reel -->
+  <Section id="work" class="scroll-mt-16">
+    <ShowcaseHeading eyebrow={`The reel · ${REEL.length} films`} title="Now showing." />
+    <div class="mt-8"><ReelPlayer items={REEL} /></div>
+  </Section>
+
+  <!-- Format ticker -->
+  <div class="marquee overflow-hidden border-y border-line py-6" aria-hidden="true">
+    <div class="marquee-track flex w-max gap-4">
+      {[0, 1].map(() => (
+        <div class="flex gap-4">
+          {TICKER.map((t) => (
+            <span class="font-display flex items-center gap-4 whitespace-nowrap text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold uppercase leading-none">
+              <span class="text-outline">{t}</span><span class="text-[0.5em] text-brand">✦</span>
+            </span>
+          ))}
+        </div>
       ))}
     </div>
-  </Section>
+  </div>
 
-  <Section class="border-t border-line bg-ink-raised">
-    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-      <div class="mx-auto w-full max-w-[260px] lg:col-span-4">
-        <MediaFrame name="video.fmt.vertical" />
+  <!-- Vertical cuts on a dark band -->
+  <section class="theme-dark bg-ink pb-28 pt-20 sm:pb-36 sm:pt-28">
+    <Container>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="label text-brand-bright">9:16 · Vertical · Add-on</p>
+          <h2 class="font-display mt-4 text-[clamp(2rem,5vw,4rem)] font-extrabold uppercase leading-[0.9] text-bone">Made for<br />the feed.</h2>
+        </div>
+        <div class="text-sm leading-relaxed text-muted lg:col-span-5">
+          <p>Vertical cuts are an add-on to any video package. Want them posted too? Social management is available only as an add-on to a photo or video package.</p>
+          <a href="/services/social-media" class="label mt-4 inline-flex items-center gap-2 text-brand-bright">How it works <Arrow /></a>
+        </div>
       </div>
-      <div class="lg:col-span-7 lg:col-start-6">
-        <SectionHeading
-          eyebrow="Add-on · Vertical & social"
-          title="Cut for the feed, from the same day."
-          intro="Add vertical edits to any video package — 15 to 30 second cuts with captions, made for Reels, TikTok, Shorts and LinkedIn. Want us to post them too? Social management is available only as an add-on to a photo or video package."
-        />
-        <a href="/services/social-media" class="label mt-8 inline-flex items-center gap-2 text-brand-bright">How the social add-on works <Arrow /></a>
+      <div class="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-4 sm:gap-6">
+        {FEED.map((f, i) => (
+          <figure class={i === 1 ? "sm:translate-y-12" : ""}>
+            {i === 0 && <LoopVideo clip={CLAWS_POV} />}
+            {i === 1 && <MediaFrame name="video.fmt.vertical" />}
+            <figcaption class="label mt-3 flex justify-between border-t border-line pt-3 text-[10px] text-subtle">
+              <span>{String(i + 1).padStart(2, "0")} — {f.kind}</span><span>{f.length}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-    </div>
-  </Section>
+    </Container>
+  </section>
 
   <Faq items={FAQ} />
   <CtaBand />
 </BaseLayout>
+
+<script>
+  // Hero timecode follows the background film.
+  const bg = document.querySelector<HTMLVideoElement>("[data-hero-bg]");
+  const tc = document.querySelector<HTMLElement>("[data-hero-tc]");
+  if (bg && tc) {
+    const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
+    const tick = () => {
+      const t = bg.currentTime;
+      tc.textContent = `${pad(t / 3600)}:${pad((t / 60) % 60)}:${pad(t % 60)}:${pad((t % 1) * 24)}`;
+      if (!bg.paused) requestAnimationFrame(tick);
+    };
+    bg.addEventListener("play", () => requestAnimationFrame(tick));
+    if (!bg.paused) requestAnimationFrame(tick);
+  }
+</script>

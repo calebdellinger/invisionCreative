@@ -3,35 +3,34 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeHero from "../components/HomeHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import MediaFrame from "../components/MediaFrame.astro";
-import SplatViewer from "../components/SplatViewer.astro";
 import Arrow from "../components/Arrow.astro";
 import ButtonLink from "../components/ButtonLink.astro";
 import Container from "../components/Container.astro";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { PROCESS, SERVICES, SITE, USE_CASES } from "../data/site";
-import { TRADES } from "../data/trades";
-
-const FEATURED = ["dirt-work", "concrete", "roofing"];
+import { PROCESS, SERVICES, USE_CASES } from "../data/site";
 
 const SHOOT_DAY_DELIVERABLES = [
   { item: "40–80 graded project photos", note: "Progress, crews, equipment, details" },
   { item: "60–90s project or recruiting film", note: "Horizontal, licensed music" },
-  { item: "Aerial set + orthomosaic", note: "Site layout from above" },
-  { item: "Interactive 3D scan", note: "Optional — shareable link" },
+  { item: "Aerial photo set + drone flyover", note: "Scale, layout and access from above" },
   { item: "Vertical cuts for social", note: "Add-on to any photo or video package" },
 ];
 
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE.name,
-  url: SITE.url,
-  email: SITE.email,
-  description: SITE.description,
-  areaServed: SITE.region,
-  knowsAbout: ["Construction photography", "Construction video", "Drone mapping", "3D scanning", "Gaussian splatting"],
-};
+/** "From the field" mosaic — real footage and stills already on the site. */
+const FIELD = [
+  { slot: "video.fmt.recruiting", href: "/services/videography", cell: "lg:col-span-2 lg:row-span-2" },
+  // Drone page is hidden for now — these aerial stills link to Video (was /services/drone).
+  { slot: "drone.low", href: "/services/videography", cell: "lg:col-span-2" },
+  { slot: "drone.topdown", href: "/services/videography", cell: "" },
+  { slot: "photo.grid.equipment", href: "/services/photography", cell: "" },
+];
+
+/** Row of stills under the mosaic — demolition shoot, 17 Jun 2026. */
+const FIELD_STRIP = ["home.field.bucket", "home.field.storefront", "home.field.reach"];
+
+const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for your trade", "Scheduled posting", "Monthly recap of what worked"];
+
 ---
 <BaseLayout>
   <HomeHero />
@@ -54,13 +53,13 @@ const localBusiness = {
     <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
       <SectionHeading
         eyebrow="What we capture"
-        title="Four tools. One site visit."
-        intro="Photo, video, drone and 3D are usually four vendors and four invoices. We bring them in one truck and deliver everything to one private gallery."
+        title="Photo and video. One site visit."
+        intro="Photo, video and drone are usually three vendors and three invoices. We bring them in one truck and deliver everything to one private gallery."
       />
       <ButtonLink href="/services" variant="ghost" class="shrink-0">All services <Arrow /></ButtonLink>
     </div>
 
-    <div class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2">
       {SERVICES.map((s, i) => (
         <a href={s.href} class="group flex flex-col bg-ink">
           <div class="overflow-hidden">
@@ -83,42 +82,46 @@ const localBusiness = {
 
   <Section class="border-t border-line">
     <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-      <SectionHeading eyebrow="Recent work" title="On site, on record." />
-      <ButtonLink href="/work" variant="ghost" class="shrink-0">Full portfolio <Arrow /></ButtonLink>
+      <SectionHeading eyebrow="From the field" title="On site, on record." />
+      <ButtonLink href="/services/photography" variant="ghost" class="shrink-0">See the photos <Arrow /></ButtonLink>
     </div>
-    <div class="mt-14 grid gap-6 lg:grid-cols-3">
-      {FEATURED.map((slug, i) => {
-        const trade = TRADES.find((t) => t.slug === slug)!;
-        return (
-          <a href={`/work/${slug}`} class={`group block ${i === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}>
-            <div class="overflow-hidden">
-              <div class="transition-transform duration-700 group-hover:scale-[1.02]">
-                <MediaFrame name={`home.work.${slug}`} />
-              </div>
-            </div>
-            <div class="mt-4 flex items-baseline justify-between gap-4">
-              <h3 class="font-display text-xl font-bold uppercase text-bone">{trade.label}</h3>
-              <span class="label text-subtle group-hover:text-brand-bright">View project →</span>
-            </div>
-            <p class="mt-1 max-w-lg text-sm text-muted">{trade.summary}</p>
-          </a>
-        );
-      })}
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:h-[44rem] lg:grid-cols-4 lg:grid-rows-2">
+      {FIELD.map((f) => (
+        <a href={f.href} class={`group relative block aspect-[4/3] overflow-hidden lg:aspect-auto ${f.cell}`}>
+          <div class="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
+            <MediaFrame name={f.slot} fill />
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      {FIELD_STRIP.map((slot) => (
+        <a href="/services/photography" class="group block overflow-hidden">
+          <div class="transition-transform duration-700 group-hover:scale-[1.03]">
+            <MediaFrame name={slot} />
+          </div>
+        </a>
+      ))}
     </div>
   </Section>
 
   <Section class="border-t border-line bg-ink-raised">
     <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-      <div class="lg:col-span-4">
+      <div class="lg:col-span-7">
         <SectionHeading
-          eyebrow="Drone & 3D scanning"
-          title="Walk the site from anywhere."
-          intro="This is a real scan, not a rendering. Owners, PMs and estimators can orbit, zoom and measure from a browser — no site visit, no software."
+          eyebrow="Add-on · Social media"
+          title="Fill your feed from the same shoot."
+          intro="We handle social — vertical edits, captions and posting — as an add-on to any photo or video package. We don’t sell standalone posting plans; your feed is only as good as the footage behind it, so the shoot always comes first."
         />
-        <ButtonLink href="/services/3d-scanning" variant="ghost" class="mt-8">How 3D scanning works <Arrow /></ButtonLink>
+        <ul class="mt-8 grid gap-3 text-bone sm:grid-cols-2">
+          {SOCIAL_POINTS.map((t) => (
+            <li class="flex items-start gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>{t}</li>
+          ))}
+        </ul>
+        <a href="/services/social-media" class="label mt-8 inline-flex items-center gap-2 text-brand-bright">How the add-on works <Arrow /></a>
       </div>
-      <div class="lg:col-span-8">
-        <SplatViewer />
+      <div class="mx-auto w-full max-w-[280px] lg:col-span-4 lg:col-start-9">
+        <MediaFrame name="services.social" />
       </div>
     </div>
   </Section>
@@ -131,13 +134,7 @@ const localBusiness = {
           title="Everything from a single visit."
           intro="We plan the shot list around how you’ll use it — bids, recruiting, owner updates — so one day on site covers months of needs."
         />
-        <div class="mt-10 border-l-2 border-brand bg-ink-raised p-6">
-          <p class="label text-brand-bright">About social media</p>
-          <p class="mt-3 leading-relaxed text-bone">
-            We do run social — but only as an add-on to a photo or video package. We don’t sell standalone posting plans; your feed is only as good as the footage behind it.
-          </p>
-          <a href="/services/social-media" class="label mt-4 inline-flex items-center gap-2 text-brand-bright">How the add-on works <Arrow /></a>
-        </div>
+        <ButtonLink href="/contact" class="mt-10">Book a site visit <Arrow /></ButtonLink>
       </div>
       <ol class="divide-y divide-line border-y border-line lg:col-span-7">
         {SHOOT_DAY_DELIVERABLES.map((d, i) => (
@@ -167,6 +164,4 @@ const localBusiness = {
   </Section>
 
   <CtaBand />
-
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(localBusiness)} />
 </BaseLayout>

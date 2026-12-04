@@ -1,0 +1,20 @@
+---
+import Shot from "./Shot.astro";
+import type { Shot as ShotT } from "../../data/portfolio";
+
+/** Endless, slow ticker of photos. Pauses on hover; becomes a plain scroller with reduced motion. */
+const { shots, label } = Astro.props as { shots: ShotT[]; label: string };
+---
+<div class="marquee overflow-hidden" role="region" aria-label={label}>
+  <div class="marquee-track flex w-max gap-4">
+    {[0, 1].map((copy) => (
+      <div class="flex gap-4" aria-hidden={copy === 1 ? "true" : undefined}>
+        {shots.map((s) => (
+          <div class="relative h-56 shrink-0 overflow-hidden bg-ink-high sm:h-80" style={`aspect-ratio: ${s.w} / ${s.h}`}>
+            <Shot shot={copy === 0 ? s : { ...s, alt: "" }} fill sizes="400px" />
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

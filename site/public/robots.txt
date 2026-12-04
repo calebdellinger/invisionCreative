@@ -1,4 +1,26 @@
+# Search engines and AI answer engines are welcome — being cited by them is
+# part of how new clients find us. Only form plumbing is off limits.
+#
+# NOTE: Cloudflare can override this file. Check Security → Bots /
+# AI Crawl Control in the dashboard (see docs/CLOUDFLARE_LAUNCH.md).
+
 User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /contact/thanks
+Disallow: /contact/error
+
+# AI search and answer engines (explicitly allowed)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
 Disallow: /contact/thanks

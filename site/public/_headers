@@ -1,12 +1,37 @@
-# Security headers for static pages and assets.
+# Headers for static pages and assets (Cloudflare Workers static assets).
+# HTML pages get no Cache-Control here, so Cloudflare revalidates them and a
+# deploy shows up immediately. Long caches apply only to files that never change
+# under the same name.
+
+# Security headers on everything.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   X-Frame-Options: SAMEORIGIN
+
+# Astro's built CSS/JS — content-hashed filenames, safe to cache forever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
 
-/gaussian-splatting-files/*
-  Cache-Control: public, max-age=2592000
+# Photos and videos: 30 days in the browser, then revalidate. If you replace a
+# file but keep its name, visitors may see the old one for up to a month — give
+# replacements a new name instead.
+/media/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/my-story/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/brand/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/og/*
+  Cache-Control: public, max-age=604800
+
+/llms.txt
+  Cache-Control: public, max-age=3600

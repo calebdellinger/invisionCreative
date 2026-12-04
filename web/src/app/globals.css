@@ -1,96 +1,201 @@
 @import "tailwindcss";
 
+/*
+ * Invision Creative — design tokens
+ * Dark base, warm stone neutrals, one green. Purple is reserved for the
+ * Invision Marketing cross-link only.
+ */
+/*
+ * Dark is the brand default. Light is opt-in via the header switch, which
+ * sets <html data-theme="light"> (persisted in localStorage, applied before
+ * paint by the inline script in app/layout.tsx).
+ *
+ * `.theme-dark` re-applies the dark tokens to a subtree — used for sections
+ * whose text sits on photo/video (home hero, CTA band) so they stay legible
+ * and on-brand in either mode.
+ */
+:root,
+.theme-dark {
+  color-scheme: dark;
+
+  --ink: #0b0b0a; /* page background */
+  --ink-raised: #131312; /* cards, raised panels */
+  --ink-high: #1c1b19; /* inputs, hover surfaces */
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.18);
+
+  --bone: #f2efe9; /* primary text on dark */
+  --muted: #a8a29e; /* secondary text (≈7.8:1 on ink) */
+  --subtle: #8f8984; /* labels, metadata (≈5.7:1 on ink) */
+
+  --brand-creative: #50a12a; /* buttons, icons, large text */
+  --brand-creative-bright: #6cc04a; /* small text on dark (≈8.7:1) */
+  --brand-creative-deep: #3d7f1f; /* small text on light (≈4.9:1) */
+  --brand-partner: #8b5cf6; /* Invision Marketing link only */
+
+  /* Which logo file shows (see components/ui/BrandLogo.tsx) */
+  --logo-on-dark: block;
+  --logo-on-light: none;
+}
+
 :root {
+  --header-height: 4.5rem;
+
+  /* Legacy aliases kept so the client portal keeps working unchanged */
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --surface: var(--ink-raised);
+}
+
+/* Light mode: pure white page, same stone text, same green. */
+html[data-theme="light"] {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --brand-creative: #50a12a;
-  --brand-creative-muted: #2d5a1a;
-  --brand-partner: #8b5cf6;
-  --surface: #f4f4f5;
-  /* Header: logo scale + py-3 (0.75rem × 2) — keep in sync with SiteHeader */
-  --header-logo-height: clamp(39px, 13.6vw, 91px);
-  --header-padding-y: 0.75rem;
-  --header-height: calc(
-    var(--header-logo-height) + 2 * var(--header-padding-y)
-  );
-  /* Widest common phone ≈ 430px (e.g. iPhone 15 Pro Max). Tailwind `max-mobile:` = viewports < 431px. */
-  --layout-mobile-max-px: 430;
+
+  --ink: #ffffff; /* page background — pure white */
+  --ink-raised: #ffffff; /* cards stay white; borders separate them */
+  --ink-high: #f3f3f2; /* inputs, hover surfaces */
+  --line: rgb(23 22 20 / 0.1);
+  --line-strong: rgb(23 22 20 / 0.22);
+
+  --bone: #171614; /* primary text (≈18:1 on white) */
+  --muted: #57534e; /* secondary text (≈7.6:1) */
+  --subtle: #6b655f; /* labels, metadata (≈5.7:1) */
+
+  --brand-creative-bright: #367019; /* small green text on white (≈6:1) */
+
+  --logo-on-dark: none;
+  --logo-on-light: block;
+}
+
+.theme-dark {
+  color: var(--bone);
 }
 
 @theme inline {
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-high: var(--ink-high);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-bone: var(--bone);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand-creative);
+  --color-brand-bright: var(--brand-creative-bright);
+  --color-brand-deep: var(--brand-creative-deep);
+  --color-partner: var(--brand-partner);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
-  /* 431px: `max-mobile:` = phone-only (0–430px). `mobile:` = tablet + desktop. Use rem to match Tailwind. */
-  --breakpoint-mobile: 26.9375rem;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+/* Smooth colour change when the switch is flipped (not on first paint). */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease !important;
+}
+
+/* Theme switch knob — positioned by CSS so it's correct before hydration. */
+.theme-switch-knob {
+  transform: translateX(0);
+}
+html[data-theme="light"] .theme-switch-knob {
+  transform: translateX(1.25rem);
+}
+/* Icons follow the real page theme, even inside a .theme-dark section. */
+.theme-icon-sun {
+  display: none;
+}
+html[data-theme="light"] .theme-icon-sun {
+  display: block;
+}
+html[data-theme="light"] .theme-icon-moon {
+  display: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ink);
+  color: var(--bone);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-.font-serif {
-  font-family: var(--font-serif);
+::selection {
+  background: var(--brand-creative);
+  color: #fff;
 }
 
-/* Cinematic vignette on main content areas (optional utility) */
-.vignette {
-  box-shadow: inset 0 0 120px 40px rgba(0, 0, 0, 0.5);
+/* Display type: Archivo on its expanded width axis — industrial, stencil-adjacent. */
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+}
+.font-display-condensed {
+  font-family: var(--font-display);
+  font-stretch: 75%;
 }
 
-@keyframes film-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+/* Small uppercase label used for eyebrows and metadata */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
-.film-marquee-track {
-  animation: film-marquee var(--film-marquee-duration, 48s) linear infinite;
-  will-change: transform;
+/* Survey-mark corners: wrap any element in .survey to get bracket corners */
+.survey {
+  position: relative;
+}
+.survey::before,
+.survey::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+.survey::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+}
+.survey::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  border-right: 1px solid var(--line-strong);
 }
 
-@keyframes airplane-flight {
-  from {
-    transform: translateX(-12%);
-  }
-  to {
-    transform: translateX(112%);
-  }
+/* Placeholder hatch for empty media slots */
+.slot-hatch {
+  background-color: var(--ink-raised);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
 }
 
-@keyframes airplane-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-1.5px);
-  }
-}
-
-.airplane-flight {
-  animation: airplane-flight 14s linear infinite;
-  will-change: transform;
-}
-
-.airplane-bob {
-  animation: airplane-bob 2.2s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes bar-grow {
+/* Hero build-phase ruler progress */
+@keyframes phase-progress {
   from {
     transform: scaleX(0);
   }
@@ -98,91 +203,55 @@ body {
     transform: scaleX(1);
   }
 }
-
-.bar-grow-anim {
+.phase-progress {
   transform-origin: left center;
-  animation: bar-grow 1s ease-out forwards;
+  animation: phase-progress 18s linear infinite;
 }
 
-@keyframes hud-float {
-  0%,
-  100% {
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
     transform: translateY(0);
   }
-  50% {
-    transform: translateY(-9px);
-  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rise-1 {
+  animation-delay: 0.08s;
+}
+.rise-2 {
+  animation-delay: 0.18s;
+}
+.rise-3 {
+  animation-delay: 0.3s;
 }
 
-.hud-float-a {
-  animation: hud-float 6.5s ease-in-out infinite;
-  will-change: transform;
+/* FAQ disclosure marker */
+details > summary {
+  list-style: none;
 }
-
-.hud-float-b {
-  animation: hud-float 8.2s ease-in-out infinite 1.8s;
-  will-change: transform;
+details > summary::-webkit-details-marker {
+  display: none;
 }
-
-@keyframes orbit-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotateX(0deg);
-  }
-  35% {
-    transform: translate3d(0, -10px, 0) rotateX(5deg);
-  }
-  70% {
-    transform: translate3d(0, -4px, 0) rotateX(-3deg);
-  }
-}
-
-.orbit-float {
-  animation: orbit-float 4.6s ease-in-out infinite;
-  will-change: transform;
-}
-
-.orbit-float-a {
-  animation-duration: 4.2s;
-  animation-delay: 0s;
-}
-
-.orbit-float-b {
-  animation-duration: 4.9s;
-  animation-delay: -1.6s;
-}
-
-.orbit-float-c {
-  animation-duration: 5.2s;
-  animation-delay: -2.9s;
+details[open] .faq-plus {
+  transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .film-marquee-track {
+  html {
+    scroll-behavior: auto;
+  }
+  .phase-progress,
+  .rise {
     animation: none;
   }
-
-  .airplane-flight,
-  .airplane-bob {
-    animation: none;
-  }
-
-  .bar-grow-anim {
-    animation: none;
-  }
-
-  .hud-float-a,
-  .hud-float-b {
-    animation: none;
-  }
-
-  .orbit-float {
-    animation: none;
+  html.theme-transition,
+  html.theme-transition * {
+    transition: none !important;
   }
 }
-
-img {
-  pointer-events: none;
-  user-select: none;
-}
-

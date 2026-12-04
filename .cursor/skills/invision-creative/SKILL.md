@@ -1,8 +1,8 @@
 ---
 name: invision-creative
 description: >-
-  Work on the Invision Creative Next.js site in web/ — dark cinematic UI, green
-  monogram, Fraunces + Plus Jakarta, brand switch to Invision Marketing, visual-first pages.
+  Work on the Invision Creative Next.js site in web/ — construction-first, dark base,
+  Archivo + Inter, MediaFrame slots, social as add-on only, portal logic untouchable.
 ---
 
 # Invision Creative — project skill
@@ -10,19 +10,16 @@ description: >-
 ## When to use
 
 - Editing or adding pages under `web/src/app/`.
-- Changing header, footer, monogram, or Marketing ↔ Creative switch.
-- Applying brand tokens (`--brand-creative`, `--brand-partner`) or typography.
+- Filling photo/video slots, adding a portfolio trade, or changing site copy.
+
+## Where things live
+
+- Copy & settings: `web/src/data/site.ts`
+- Media slots (shot brief + grade): `web/src/data/media.ts` — set `src` / `poster` to fill
+- Portfolio trades (SmugMug albums): `web/src/data/trades.ts`
+- Primitives: `web/src/components/ui/` (MediaFrame, SlotNote, SplatViewer, ButtonLink, Section, Faq)
+- Page building blocks: `web/src/components/site/` (PageHero, CtaBand, FeatureGrid, WorkGallery)
 
 ## Rules
 
-1. Read `docs/WEBSITE_LAYOUT.md` before large IA or copy changes.
-2. Keep **dark cinematic** styling; do not introduce a default light theme without user request.
-3. Place new shared UI in `web/src/components/site/`, brand pieces in `web/src/components/brand/`.
-4. **Serif** = Fraunces for display lines; **sans** = Plus Jakarta for everything else.
-5. Partner site: `https://invisionmarketing.io/` — use for Marketing links and purple accent reference.
-
-## Checklist for new routes
-
-- [ ] `metadata` title/description in `page.tsx` or layout.
-- [ ] Minimal copy; visuals or placeholders dominate.
-- [ ] Header nav updated if top-level route is added.
+See `AGENTS.md` and `.cursor/rules/invision-creative.mdc`. Never change logic in `web/src/app/portal/` or `web/src/lib/supabase/`.

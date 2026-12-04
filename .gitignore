@@ -19,3 +19,7 @@ build/
 # Files too large to push to GitHub (>100MB hard limit)
 web/public/timelapse.mov
 web/public/TimelapseCompound Clip_WReverse.mov
+
+# Unused / oversized media moved out of web/public (not deployed)
+archive/
+scratch/*.tgz

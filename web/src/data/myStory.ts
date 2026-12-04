@@ -1,4 +1,3 @@
-import { showroom } from "@/data/rebuildGallery";
 
 /**
  * Roadmap sections for /about (My Story).
@@ -28,25 +27,23 @@ export const myStoryBlocks: MyStoryBlock[] = [
   {
     kind: "portrait",
     image: {
-      src: showroom("6F4A3334.jpg"),
+      src: "https://photos.smugmug.com/Gallery-42326-124-PM/i-nhVcBVj/0/Lt8KDtRHfbSbGV6fg4tHSV4mWZDB7p3gFkVRt3CTv/L/y8mnr9yp-L.png",
       alt: "Portrait",
     },
-    width: 1600,
-    height: 2000,
+    width: 1200,
+    height: 1500,
   },
   {
     kind: "split",
     imageSide: "left",
     image: {
-      src: "/my-story/canon-rebel-t5.jpg",
-      alt: "Canon EOS Rebel T5 (EOS 1200D) DSLR",
+      src: "https://photos.smugmug.com/Gallery-42326-124-PM/i-G24dWP6/1/K5BdWFtrFn7pRpP3NqH4FMLJJvgKFKHHsPPXTgFFV/XL/Gemini_Generated_Image_taqpi2taqpi2taqp-XL.png",
+      alt: "Nostalgic eighth grade memory",
     },
-    width: 4495,
-    height: 3002,
+    width: 2000,
+    height: 1500,
     title: "8th Grade",
     body: "I bought my first camera in the 8th grade. I’d saved all my money from landscaping as a summer job and went to Costco for the Canon T5 — about $700. Arguably the greatest purchase I ever made: it began a passion I’ve never put down.",
-    imageCredit:
-      "Canon EOS 1200D (same model as the Rebel T5). Photo: Kārlis Dambrāns, Wikimedia Commons, CC BY 2.0.",
   },
   {
     kind: "split",

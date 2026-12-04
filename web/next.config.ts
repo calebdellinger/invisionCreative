@@ -2,40 +2,25 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "photos.smugmug.com",
-      },
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "photos.smugmug.com" }],
   },
   async redirects() {
+    const r = (source: string, destination: string) => ({ source, destination, permanent: true });
     return [
-      {
-        source: "/services/dirt-work",
-        destination: "/showroom/dirt-work",
-        permanent: true,
-      },
-      {
-        source: "/services/concrete",
-        destination: "/showroom/concrete",
-        permanent: true,
-      },
-      {
-        source: "/services/demo",
-        destination: "/showroom/demo",
-        permanent: true,
-      },
-      {
-        source: "/services/roofing",
-        destination: "/showroom/roofing",
-        permanent: true,
-      },
-      {
-        source: "/services/branding",
-        destination: "/services",
-        permanent: true,
-      },
+      // Old Showroom → Work
+      r("/showroom", "/work"),
+      r("/showroom/:trade", "/work/:trade"),
+      r("/services/dirt-work", "/work/dirt-work"),
+      r("/services/concrete", "/work/concrete"),
+      r("/services/demo", "/work/demo"),
+      r("/services/roofing", "/work/roofing"),
+      r("/services/branding", "/services"),
+      // Removed pages
+      r("/pricing", "/contact"),
+      r("/services/social-media/:platform", "/services/social-media"),
+      r("/services/ai-integrations/architecture", "/services/ai-integrations"),
+      r("/internal/:path*", "/"),
+      r("/internal", "/"),
     ];
   },
 };

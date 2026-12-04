@@ -1,5 +1,3 @@
-import { CinematicGrain } from "@/components/site/CinematicGrain";
-import { PublicMain } from "@/components/site/PublicMain";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
@@ -10,9 +8,16 @@ export default function PublicSiteLayout({
 }>) {
   return (
     <>
-      <CinematicGrain />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-bone focus:px-4 focus:py-2 focus:text-ink"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
-      <PublicMain>{children}</PublicMain>
+      <main id="main" className="relative flex flex-1 flex-col">
+        {children}
+      </main>
       <SiteFooter />
     </>
   );

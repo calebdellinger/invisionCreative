@@ -1,259 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Script from "next/script";
-import { Suspense } from "react";
-import { AutoOpenSocialPlatform } from "@/components/site/service/AutoOpenSocialPlatform";
-import { SocialBundleSavingsEstimator } from "@/components/site/service/SocialBundleSavingsEstimator";
-import { SocialPlatformStrengthGrid } from "@/components/site/service/SocialPlatformStrengthGrid";
+import { PageHero } from "@/components/site/PageHero";
+import { CtaBand } from "@/components/site/CtaBand";
+import { FeatureGrid } from "@/components/site/FeatureGrid";
+import { MediaFrame } from "@/components/ui/MediaFrame";
+import { ButtonLink, Faq, Section, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
-  title: "Social Media Management Services",
+  title: "Social Media Add-On",
   description:
-    "Social media management services with platform strategy, content systems, and bundled photo/video production to improve reach, trust, and ROI.",
-  keywords: [
-    "social media management services",
-    "social media strategy",
-    "content creation services",
-    "social media and photography package",
-    "social media and videography package",
-    "instagram management",
-    "youtube strategy",
-    "social media agency",
-    "social media content production",
-  ],
-  alternates: {
-    canonical: "/services/social-media",
-  },
-  openGraph: {
-    title: "Social Media Management Services | Invision Creative",
-    description:
-      "Platform strategy, content production, and bundled packages for social media growth.",
-    images: [
-      {
-        url: "/brand/logo_white.svg",
-        width: 1800,
-        height: 1200,
-        alt: "Mountain landscape representing cinematic content production and brand storytelling.",
-      },
-    ],
-  },
+    "Social media for construction companies — offered only as an add-on to a photo or video package. Vertical edits, captions and posting built from your own footage.",
 };
 
-export default function SocialMediaOverviewPage() {
-  const faqItems = [
-    {
-      question:
-        "What is included in your social media management service?",
-      answer:
-        "Our social media management includes strategy, content planning, publishing cadence, platform optimization, creative direction, and ongoing performance review.",
-    },
-    {
-      question:
-        "Why bundle social media with photography or videography?",
-      answer:
-        "Most execution effort is in creating high-quality content. Bundling social management with recurring shoots reduces duplicate planning, production overhead, and revision cycles.",
-    },
-    {
-      question:
-        "How much can bundling social media and content production save?",
-      answer:
-        "Savings depend on scope, but bundled workflows generally lower total monthly cost compared to hiring separate teams for social management and content production.",
-    },
-    {
-      question:
-        "How does this page support both SEO and GEO visibility?",
-      answer:
-        "We structure content with clear intent sections, platform-specific guidance, and FAQ schema so search engines and AI answer systems can better interpret service relevance.",
-    },
-  ] as const;
+const INCLUDED = [
+  { title: "Vertical edits", body: "15–30s cuts from your shoot, captioned and formatted for Reels, TikTok, Shorts and LinkedIn." },
+  { title: "Captions in your voice", body: "Written for your trade and your audience — owners, GCs or future hires — not generic hashtags." },
+  { title: "Scheduled posting", body: "We post on a set rhythm across the platforms that matter for your business." },
+  { title: "Monthly recap", body: "What went out, what performed and what we’ll shoot next to keep the feed fed." },
+];
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+const FAQ = [
+  {
+    q: "Can we hire you for social media only?",
+    a: "No. Social is only offered alongside a photo or video package. Without fresh, real footage from your sites, posting becomes stock photos and filler — and that doesn’t help a contractor win work or hire people.",
+  },
+  {
+    q: "Which platforms do you cover?",
+    a: "Usually Instagram, Facebook and LinkedIn, plus TikTok or YouTube Shorts where it fits your audience. We’ll recommend two or three rather than spreading thin.",
+  },
+  {
+    q: "Do you run ads?",
+    a: "Paid campaigns are handled by our sister agency, Invision Marketing, using the content we produce.",
+  },
+];
 
+export default function SocialMediaPage() {
   return (
     <>
-      <Script
-        id="social-media-faq-schema"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      <PageHero
+        eyebrow="Add-on · Social media"
+        title={
+          <>
+            Social — only
+            <br />
+            with a shoot.
+          </>
+        }
+        intro="We handle social for construction companies, but only as an add-on to a photo or video package. Your feed is only as good as the footage behind it, so the shoot always comes first."
+        actions={<ButtonLink href="/contact">Ask about a package</ButtonLink>}
       />
-      <Suspense fallback={null}>
-        <AutoOpenSocialPlatform />
-      </Suspense>
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <header className="max-w-4xl border-b border-black/[0.06] pb-12">
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[var(--brand-creative)]">
-            Social media management
-          </p>
-          <h1 className="mt-4 text-4xl leading-[1.1] font-semibold tracking-tight text-zinc-900 [font-family:var(--font-fraunces)] sm:text-5xl">
-            Social media management that compounds
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-zinc-600">
-            Social media management is where brands win attention, trust, and
-            demand in real time. The goal is not to post more; it is to build a
-            content system that compounds across platforms and revenue cycles.
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600">
-            This page is structured for both SEO (search engine optimization)
-            and GEO (generative engine optimization) so users and AI answer
-            systems can clearly understand service value, platform fit, and
-            outcomes.
-          </p>
-        </header>
 
-        <section className="pt-14">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-zinc-900 [font-family:var(--font-fraunces)] sm:text-4xl">
-              Why does it matter?
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-600">
-              Select a platform tile to see where each network is strongest and
-              which algorithm signals matter most for growth.
-            </p>
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-8">
+            <SectionHeading eyebrow="What’s included" title="Built from your footage." />
+            <FeatureGrid items={INCLUDED} columns={2} />
           </div>
-          <SocialPlatformStrengthGrid />
-        </section>
+          <div className="mx-auto w-full max-w-[280px] lg:col-span-4 lg:mt-24">
+            <MediaFrame slot="services.social" sizes="280px" />
+          </div>
+        </div>
+      </Section>
 
-        <section className="pt-14">
-          <div className="max-w-4xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-zinc-900 [font-family:var(--font-fraunces)] sm:text-4xl">
-              Bundle strategy: social + production
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-600">
-              Most of the work is in the content itself. When social management
-              and production are handled together, planning and execution become
-              faster, more consistent, and more cost-efficient.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-              Why pay a photographer or videographer separately each cycle when
-              one bundled workflow can reduce overlap and save budget?
-            </p>
-          </div>
-          <div className="mt-8">
-            <SocialBundleSavingsEstimator />
-          </div>
-        </section>
-
-        <section className="pt-14">
-          <div className="max-w-4xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-zinc-900 [font-family:var(--font-fraunces)] sm:text-4xl">
-              How we make it tangible
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-600">
-              We build social around production, publishing, and performance
-              loops so your team can feel momentum in measurable terms.
-            </p>
-          </div>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            <li className="rounded-2xl border border-black/[0.08] bg-white/85 p-6 ring-1 ring-inset ring-black/[0.03]">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--brand-creative)]">
-                01 · Capture
-              </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-zinc-900">
-                Production clarity
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                We plan visuals in batches so one shoot fuels multiple weeks of
-                platform-ready content and campaign variations.
-              </p>
-            </li>
-            <li className="rounded-2xl border border-black/[0.08] bg-white/85 p-6 ring-1 ring-inset ring-black/[0.03]">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--brand-creative)]">
-                02 · Deploy
-              </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-zinc-900">
-                Publishing rhythm
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                We assign each format a purpose: discovery, nurture, or
-                conversion, so posting feels strategic instead of random.
-              </p>
-            </li>
-            <li className="rounded-2xl border border-black/[0.08] bg-white/85 p-6 ring-1 ring-inset ring-black/[0.03]">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--brand-creative)]">
-                03 · Optimize
-              </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-zinc-900">
-                Performance feedback
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                We review platform signals each month and turn insights into the
-                next round of creative, messaging, and targeting decisions.
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <section className="pt-14">
-          <h2 className="text-3xl font-semibold tracking-tight text-zinc-900 [font-family:var(--font-fraunces)] sm:text-4xl">
-            Frequently asked questions
-          </h2>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-600">
-            Quick answers for buyers comparing social media management services
-            and bundled content production.
-          </p>
-          <div className="mt-6 space-y-3">
-            {faqItems.map((item) => (
-              <details
-                key={item.question}
-                className="group rounded-xl border border-black/[0.08] bg-white/80 p-5 ring-1 ring-inset ring-black/[0.03]"
-              >
-                <summary className="cursor-pointer list-none text-sm font-semibold tracking-tight text-zinc-900">
-                  {item.question}
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className="pt-14">
-          <h2 className="text-3xl font-semibold tracking-tight text-zinc-900 [font-family:var(--font-fraunces)] sm:text-4xl">
-            Related services
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600">
-            Combine social with photo and video production for stronger
-            multi-channel outcomes.
-          </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <Link
-              href="/services/photography"
-              className="rounded-xl border border-black/[0.08] bg-white/80 p-5 ring-1 ring-inset ring-black/[0.03] transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--brand-creative)_35%,transparent)]"
-            >
-              <h3 className="text-lg font-semibold tracking-tight text-zinc-900">
-                Photography services
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                Build a reusable still image library for monthly social campaigns.
-              </p>
-            </Link>
-            <Link
-              href="/services/videography"
-              className="rounded-xl border border-black/[0.08] bg-white/80 p-5 ring-1 ring-inset ring-black/[0.03] transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--brand-creative)_35%,transparent)]"
-            >
-              <h3 className="text-lg font-semibold tracking-tight text-zinc-900">
-                Videography services
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                Produce short and long-form motion assets for social distribution.
-              </p>
-            </Link>
-          </div>
-        </section>
-      </div>
+      <Faq items={FAQ} />
+      <CtaBand />
     </>
   );
 }

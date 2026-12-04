@@ -19,11 +19,11 @@ const SHOOT_DAY_DELIVERABLES = [
 
 /** "From the field" mosaic — real footage and stills already on the site. */
 const FIELD = [
-  { slot: "video.fmt.recruiting", href: "/services/videography", cell: "lg:col-span-2 lg:row-span-2" },
+  { slot: "video.fmt.recruiting", href: "/services/videography", cell: "max-sm:col-span-2 max-sm:aspect-[4/3] lg:col-span-2 lg:row-span-2" },
   // Drone page is hidden for now — these aerial stills link to Video (was /services/drone).
-  { slot: "drone.low", href: "/services/videography", cell: "lg:col-span-2" },
-  { slot: "drone.topdown", href: "/services/videography", cell: "" },
-  { slot: "photo.grid.equipment", href: "/services/photography", cell: "" },
+  { slot: "drone.low", href: "/services/videography", cell: "max-sm:col-span-2 max-sm:aspect-video lg:col-span-2" },
+  { slot: "drone.topdown", href: "/services/videography", cell: "max-sm:aspect-[4/5]" },
+  { slot: "photo.grid.equipment", href: "/services/photography", cell: "max-sm:aspect-[4/5]" },
 ];
 
 /** Row of stills under the mosaic — demolition shoot, 17 Jun 2026. */
@@ -39,7 +39,7 @@ const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for y
     <Container>
       <ul class="grid divide-line sm:grid-cols-2 sm:divide-x lg:grid-cols-5">
         {USE_CASES.map((u, i) => (
-          <li class="border-b border-line py-8 sm:px-6 sm:first:pl-0 lg:border-b-0">
+          <li class="border-b border-line py-6 sm:px-6 sm:py-8 sm:first:pl-0 lg:border-b-0">
             <p class="label text-subtle">{String(i + 1).padStart(2, "0")}</p>
             <p class="font-display mt-3 text-lg font-bold uppercase text-bone">{u.title}</p>
             <p class="mt-2 text-sm leading-relaxed text-muted">{u.body}</p>
@@ -59,7 +59,7 @@ const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for y
       <ButtonLink href="/services" variant="ghost" class="shrink-0">All services <Arrow /></ButtonLink>
     </div>
 
-    <div class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2">
+    <div class="mt-10 grid gap-px border border-line bg-line sm:mt-14 sm:grid-cols-2">
       {SERVICES.map((s, i) => (
         <a href={s.href} class="group flex flex-col bg-ink">
           <div class="overflow-hidden">
@@ -85,18 +85,18 @@ const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for y
       <SectionHeading eyebrow="From the field" title="On site, on record." />
       <ButtonLink href="/services/photography" variant="ghost" class="shrink-0">See the photos <Arrow /></ButtonLink>
     </div>
-    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:h-[44rem] lg:grid-cols-4 lg:grid-rows-2">
+    <div class="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 lg:h-[44rem] lg:grid-cols-4 lg:grid-rows-2">
       {FIELD.map((f) => (
-        <a href={f.href} class={`group relative block aspect-[4/3] overflow-hidden lg:aspect-auto ${f.cell}`}>
+        <a href={f.href} class={`group relative block overflow-hidden sm:aspect-[4/3] lg:aspect-auto ${f.cell}`}>
           <div class="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
             <MediaFrame name={f.slot} fill />
           </div>
         </a>
       ))}
     </div>
-    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+    <div class="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:grid-cols-3 sm:gap-4">
       {FIELD_STRIP.map((slot) => (
-        <a href="/services/photography" class="group block overflow-hidden">
+        <a href="/services/photography" class="group block overflow-hidden max-sm:first:col-span-2">
           <div class="transition-transform duration-700 group-hover:scale-[1.03]">
             <MediaFrame name={slot} />
           </div>
@@ -138,7 +138,7 @@ const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for y
       </div>
       <ol class="divide-y divide-line border-y border-line lg:col-span-7">
         {SHOOT_DAY_DELIVERABLES.map((d, i) => (
-          <li class="flex items-baseline gap-6 py-6">
+          <li class="flex items-baseline gap-4 py-5 sm:gap-6 sm:py-6">
             <span class="label w-8 shrink-0 text-subtle">{String(i + 1).padStart(2, "0")}</span>
             <span class="flex-1">
               <span class="block text-lg font-medium text-bone">{d.item}</span>
@@ -152,11 +152,11 @@ const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for y
 
   <Section class="border-t border-line">
     <SectionHeading eyebrow="How it works" title="From walkthrough to download." />
-    <ol class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="mt-10 grid gap-px border sm:mt-14 border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
       {PROCESS.map((p) => (
-        <li class="bg-ink p-7">
-          <p class="font-display text-4xl font-extrabold text-brand">{p.step}</p>
-          <h3 class="mt-6 text-lg font-semibold text-bone">{p.title}</h3>
+        <li class="bg-ink p-5 sm:p-7">
+          <p class="font-display text-3xl font-extrabold text-brand sm:text-4xl">{p.step}</p>
+          <h3 class="mt-4 text-lg sm:mt-6 font-semibold text-bone">{p.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
         </li>
       ))}

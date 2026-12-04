@@ -82,9 +82,9 @@ const schema = [
       title={`Where we shoot in ${state.name}.`}
       intro={`Major cities and the ${state.countyLabel.toLowerCase()} around them. Not on the list? We cover the whole state — just ask.`}
     />
-    <ul class="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-10 grid gap-px border border-line bg-line sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
       {state.cities.map((c) => (
-        <li id={slugify(c.name)} class="scroll-mt-28 bg-ink p-7">
+        <li id={slugify(c.name)} class="scroll-mt-28 bg-ink p-5 sm:p-7">
           <p class="label text-subtle">{c.county}</p>
           <h3 class="font-display mt-3 text-xl font-bold uppercase text-bone">{c.name}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">{c.blurb}</p>

@@ -24,7 +24,7 @@ const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for y
   </PageHero>
 
   <Section>
-    <div class="space-y-24">
+    <div class="space-y-16 sm:space-y-24">
       {SERVICES.map((s, i) => (
         <article class="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
           <div class={`mx-auto w-full max-w-md ${i % 2 ? "lg:order-last" : ""}`}>
@@ -32,7 +32,7 @@ const SOCIAL_POINTS = ["Vertical cuts from every shoot", "Captions written for y
           </div>
           <div>
             <p class="label text-subtle">{String(i + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")}</p>
-            <h2 class="font-display mt-4 text-[clamp(2rem,4vw,3.25rem)] font-extrabold uppercase leading-[0.95] text-bone">{s.title}</h2>
+            <h2 class="font-display mt-4 text-[clamp(1.75rem,8.5vw,2rem)] sm:text-[clamp(2rem,4vw,3.25rem)] font-extrabold uppercase leading-[0.95] text-bone">{s.title}</h2>
             <p class="mt-5 text-lg leading-relaxed text-muted">{s.blurb}</p>
             <ButtonLink href={s.href} variant="ghost" class="mt-8">Explore {s.title.toLowerCase()} <Arrow /></ButtonLink>
           </div>

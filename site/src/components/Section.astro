@@ -2,6 +2,6 @@
 import Container from "./Container.astro";
 const { class: className = "", id } = Astro.props as { class?: string; id?: string };
 ---
-<section id={id} class={`py-20 sm:py-28 ${className}`}>
+<section id={id} class={`py-16 sm:py-28 ${className}`}>
   <Container><slot /></Container>
 </section>

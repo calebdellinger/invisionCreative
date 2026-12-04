@@ -15,9 +15,9 @@ const year = new Date().getFullYear();
 const stateNames = STATES.map((s) => s.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 ---
 <footer class="border-t border-line bg-ink">
-  <Container class="py-16">
-    <div class="grid gap-12 md:grid-cols-12">
-      <div class="md:col-span-5">
+  <Container class="py-12 sm:py-16">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12 md:gap-12">
+      <div class="col-span-2 md:col-span-5">
         <BrandLogo alt="Invision Creative" class="h-13 w-auto" />
         <p class="mt-6 max-w-sm text-sm leading-relaxed text-muted">
           Construction photography and video. Serving contractors in {stateNames}.
@@ -82,7 +82,7 @@ const stateNames = STATES.map((s) => s.name).join(", ").replace(/, ([^,]*)$/, " 
       </div>
     </div>
 
-    <div class="mt-16 flex flex-col gap-4 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-12 flex flex-col sm:mt-16 gap-4 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} Invision Creative. All rights reserved.</p>
       <div class="flex gap-6">
         <a href="/privacy" class="hover:text-bone">Privacy</a>

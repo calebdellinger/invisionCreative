@@ -14,7 +14,7 @@ const hasMedia = Astro.slots.has("media");
 <header class="relative pt-[calc(var(--header-height)+4rem)] sm:pt-[calc(var(--header-height)+6rem)]">
   <Container>
     <div class="rise"><Eyebrow>{eyebrow}</Eyebrow></div>
-    <h1 class="font-display rise rise-1 mt-6 max-w-5xl text-[clamp(2.6rem,7.5vw,6.5rem)] font-extrabold uppercase leading-[0.9] text-bone">
+    <h1 class="font-display rise rise-1 mt-6 max-w-5xl text-[clamp(1.9rem,9.5vw,2.6rem)] sm:text-[clamp(2.6rem,7.5vw,6.5rem)] font-extrabold uppercase leading-[0.9] text-bone">
       {lines.map((l, i) => (<>{i > 0 && <br />}{l}</>))}
     </h1>
     {intro && <p class="rise rise-2 mt-8 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}

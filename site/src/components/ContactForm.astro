@@ -18,13 +18,13 @@ const field =
 const labelCls = "label text-[11px] text-muted";
 ---
 <div data-contact>
-  <div data-contact-success hidden class="border border-brand/50 bg-ink-raised p-10" role="status" tabindex="-1">
+  <div data-contact-success hidden class="border border-brand/50 bg-ink-raised p-6 sm:p-10" role="status" tabindex="-1">
     <p class="label text-brand-bright">Received</p>
     <p class="font-display mt-4 text-3xl font-bold uppercase text-bone">Thanks — we’re on it.</p>
     <p class="mt-4 text-muted">You’ll hear back within one business day with next steps and a few questions about the site.</p>
   </div>
 
-  <form method="post" action="/api/contact" class="space-y-6 border border-line bg-ink-raised p-6 sm:p-10" data-contact-form>
+  <form method="post" action="/api/contact" class="-mx-5 space-y-6 border-y border-line bg-ink-raised px-5 py-8 sm:mx-0 sm:border-x sm:p-10" data-contact-form>
     <p class="hidden" aria-hidden="true">
       <label>Don’t fill this out: <input name="company_website" tabindex="-1" autocomplete="off" /></label>
     </p>
@@ -85,11 +85,18 @@ const labelCls = "label text-[11px] text-muted";
     </label>
 
     <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" data-size="flexible"></div>
+    <script is:inline>
+      // "flexible" needs 300px; on very narrow phones use the compact widget so it never overflows.
+      (function () {
+        var el = document.currentScript && document.currentScript.previousElementSibling;
+        if (el && el.clientWidth < 300) el.setAttribute("data-size", "compact");
+      })();
+    </script>
 
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <button
         type="submit"
-        class="rounded-sm bg-brand px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand-bright disabled:opacity-60"
+        class="w-full rounded-sm bg-brand px-7 py-3.5 font-semibold sm:w-auto text-white transition-colors hover:bg-brand-bright disabled:opacity-60"
         data-contact-submit
       >Send inquiry</button>
       <p class="text-sm text-red-300" role="alert" data-contact-error hidden></p>

@@ -1,0 +1,68 @@
+---
+/**
+ * Email address that copies itself on click instead of following a mailto:
+ * link (which opens a blank tab or an unconfigured mail app on many computers).
+ * A small "open in mail app" link is kept for people who do use one.
+ */
+import { SITE } from "../data/site";
+
+interface Props {
+  class?: string;
+  /** Classes for the address itself. */
+  textClass?: string;
+}
+const { class: cls = "", textClass = "text-lg" } = Astro.props;
+---
+<div class:list={["copy-email", cls]} data-copy-email={SITE.email}>
+  <button
+    type="button"
+    class:list={[
+      "cursor-pointer text-left text-bone underline decoration-brand underline-offset-4 hover:text-brand-bright focus-visible:text-brand-bright",
+      textClass,
+    ]}
+    aria-label={`Copy ${SITE.email} to clipboard`}
+  >{SITE.email}</button>
+  <p class="mt-1 text-sm text-muted">
+    <span data-copy-status aria-live="polite">Click to copy</span>
+    <span aria-hidden="true"> · </span>
+    <a href={`mailto:${SITE.email}`} class="underline underline-offset-4 hover:text-bone">open in mail app</a>
+  </p>
+</div>
+
+<script>
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older browsers / non-secure contexts.
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-copy-email]").forEach((root) => {
+    const email = root.dataset.copyEmail ?? "";
+    const status = root.querySelector<HTMLElement>("[data-copy-status]");
+    let timer: number | undefined;
+    root.querySelector("button")?.addEventListener("click", async () => {
+      const ok = await copy(email);
+      if (!status) return;
+      status.textContent = ok ? "Copied — paste it into your email" : `Copy failed — our address is ${email}`;
+      status.classList.toggle("text-brand-bright", ok);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        status.textContent = "Click to copy";
+        status.classList.remove("text-brand-bright");
+      }, 3000);
+    });
+  });
+</script>

@@ -27,15 +27,15 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 class FormError extends Error {}
 
-async function verifyTurnstile(token: string, secret: string, ip: string | null): Promise<boolean> {
+async function verifyTurnstile(token: string, secret: string, ip: string | null): Promise<{ ok: boolean; codes: string[] }> {
   const body = new FormData();
   body.append("secret", secret);
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
   const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-  if (!res.ok) return false;
-  const data = (await res.json()) as { success?: boolean };
-  return data.success === true;
+  if (!res.ok) return { ok: false, codes: [`http-${res.status}`] };
+  const data = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
+  return { ok: data.success === true, codes: data["error-codes"] ?? [] };
 }
 
 export const POST: APIRoute = async ({ request, redirect }) => {
@@ -71,8 +71,13 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     }
     const token = String(form.get("cf-turnstile-response") ?? "");
     if (!token) throw new FormError("Please complete the spam check.");
-    const human = await verifyTurnstile(token, secret, request.headers.get("CF-Connecting-IP"));
-    if (!human) throw new FormError("The spam check failed — please try again.");
+    const check = await verifyTurnstile(token, secret, request.headers.get("CF-Connecting-IP"));
+    if (!check.ok) {
+      // "invalid-input-secret" = TURNSTILE_SECRET_KEY doesn't belong to the widget;
+      // "invalid-input-response" / "timeout-or-duplicate" = bad or reused token.
+      console.warn("Contact form: Turnstile rejected", check.codes.join(",") || "no error codes");
+      throw new FormError("The spam check failed — please try again.");
+    }
 
     // 3. Validate
     const read = (key: Field) => {
@@ -123,7 +128,10 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
     return reply(true);
   } catch (err) {
-    if (err instanceof FormError) return reply(false, err.message);
+    if (err instanceof FormError) {
+      console.warn("Contact form: rejected —", err.message);
+      return reply(false, err.message);
+    }
     console.error("Contact form: send failed", err);
     return reply(false, "We couldn’t send your message.", 502);
   }

@@ -4,6 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import ContactForm from "../components/ContactForm.astro";
 import MediaFrame from "../components/MediaFrame.astro";
 import Container from "../components/Container.astro";
+import CopyEmail from "../components/CopyEmail.astro";
 import { PROCESS, SITE } from "../data/site";
 ---
 <BaseLayout title="Contact" description="Book a site visit or request a quote for construction photography and video in Washington, Oregon, Idaho and Alaska.">
@@ -22,7 +23,7 @@ import { PROCESS, SITE } from "../data/site";
         <MediaFrame name="contact.side" />
         <div>
           <p class="label text-subtle">Prefer email?</p>
-          <a href={`mailto:${SITE.email}`} class="mt-2 inline-block text-lg text-bone underline decoration-brand underline-offset-4 hover:text-brand-bright">{SITE.email}</a>
+          <CopyEmail class="mt-2" />
           {SITE.phone && <p class="mt-2 text-muted">{SITE.phone}</p>}
         </div>
         <div>

@@ -3,6 +3,7 @@ import { NAV, SERVICES, SITE } from "../data/site";
 import { STATES, stateHref } from "../data/locations";
 import Container from "./Container.astro";
 import BrandLogo from "./BrandLogo.astro";
+import CopyEmail from "./CopyEmail.astro";
 
 const SOCIAL_LABELS: Record<keyof typeof SITE.social, string> = {
   instagram: "Instagram",
@@ -22,7 +23,7 @@ const stateNames = STATES.map((s) => s.name).join(", ").replace(/, ([^,]*)$/, " 
         <p class="mt-6 max-w-sm text-sm leading-relaxed text-muted">
           Construction photography and video. Serving contractors in {stateNames}.
         </p>
-        <a href={`mailto:${SITE.email}`} class="mt-6 inline-block text-bone underline decoration-brand underline-offset-4 hover:text-brand-bright">{SITE.email}</a>
+        <CopyEmail class="mt-6" textClass="text-base" />
         {SITE.phone && <p class="mt-2 text-sm text-muted">{SITE.phone}</p>}
       </div>
 

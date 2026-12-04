@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "wrangler types && astro dev",
-    "build": "wrangler types && astro check && astro build && node scripts/check-asset-sizes.mjs",
+    "build": "wrangler types --env-file .dev.vars.example && astro check && astro build && node scripts/check-asset-sizes.mjs",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy",
     "media:upload": "node scripts/upload-r2-media.mjs",

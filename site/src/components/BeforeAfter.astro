@@ -6,6 +6,8 @@ type Props = {
   beforeAlt: string;
   afterAlt: string;
   aspect?: string;
+  /** Aspect ratio on phones (below the `sm` breakpoint), e.g. "3 / 4" for a vertical crop. Images zoom to fill, never stretch. Defaults to `aspect`. */
+  mobileAspect?: string;
   class?: string;
   beforeLabel?: string;
   afterLabel?: string;
@@ -18,6 +20,7 @@ const {
   beforeAlt,
   afterAlt,
   aspect = "2 / 3",
+  mobileAspect = aspect,
   class: className = "",
   beforeLabel = "Before",
   afterLabel = "After",
@@ -25,7 +28,7 @@ const {
 } = Astro.props as Props;
 const labelY = labelsAt === "bottom" ? "bottom-3" : "top-3";
 ---
-<div class={`ba relative select-none overflow-hidden bg-ink-raised ${className}`} style={`aspect-ratio: ${aspect}; --pos: 50%`} data-before-after>
+<div class={`ba relative select-none overflow-hidden bg-ink-raised ${className}`} style={`--ba-aspect: ${aspect}; --ba-aspect-mobile: ${mobileAspect}; --pos: 50%`} data-before-after>
   <img src={after} alt={afterAlt} loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" draggable="false" />
   <img
     src={before}
@@ -51,6 +54,18 @@ const labelY = labelsAt === "bottom" ? "bottom-3" : "top-3";
     class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0 [touch-action:pan-y]"
   />
 </div>
+
+<style>
+  /* Phones get their own (usually vertical) frame; object-cover on the images crops to fill it. */
+  .ba {
+    aspect-ratio: var(--ba-aspect-mobile);
+  }
+  @media (min-width: 40rem) {
+    .ba {
+      aspect-ratio: var(--ba-aspect);
+    }
+  }
+</style>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-before-after]").forEach((el) => {

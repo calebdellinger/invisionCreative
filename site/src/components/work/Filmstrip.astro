@@ -7,14 +7,14 @@ const { shots, label } = Astro.props as { shots: ShotT[]; label: string };
 ---
 <div class="relative" data-filmstrip>
   <div
-    class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:thin]"
+    class="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:thin] sm:mx-0 sm:scroll-px-0 sm:gap-4 sm:px-0"
     tabindex="0"
     role="region"
     aria-label={label}
     data-track
   >
     {shots.map((s) => (
-      <figure class="relative h-[clamp(240px,52vh,540px)] shrink-0 snap-start overflow-hidden bg-ink-high" style={`aspect-ratio: ${s.w} / ${s.h}`}>
+      <figure class="relative h-[clamp(240px,52vh,540px)] shrink-0 max-sm:h-[56vw] max-sm:max-w-[88%] snap-start overflow-hidden bg-ink-high" style={`aspect-ratio: ${s.w} / ${s.h}`}>
         <Shot shot={s} fill sizes="(max-width: 768px) 90vw, 60vw" />
       </figure>
     ))}

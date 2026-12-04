@@ -17,8 +17,8 @@ const { items } = Astro.props as { items: Reel[] };
 const first = items[0];
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
-<div class="grid gap-6 lg:grid-cols-12" data-reel>
-  <div class="lg:col-span-8">
+<div class="grid gap-4 sm:gap-6 lg:grid-cols-12" data-reel>
+  <div class="min-w-0 lg:col-span-8">
     <div class="relative aspect-video overflow-hidden bg-black text-white">
       <video
         class="absolute inset-0 h-full w-full object-cover"
@@ -44,12 +44,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
     </div>
   </div>
 
-  <ol class="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:col-span-4 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0" aria-label="Choose a film">
+  <ol class="flex min-w-0 flex-col gap-1 sm:snap-x sm:flex-row sm:gap-3 sm:overflow-x-auto sm:pb-2 lg:col-span-4 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0" aria-label="Choose a film">
     {items.map((it, i) => (
       <li class="shrink-0 snap-start">
         <button
           type="button"
-          class="group flex w-72 items-center gap-4 border-l-2 border-line p-2 pl-3 text-left transition hover:bg-ink-high aria-[current=true]:border-brand aria-[current=true]:bg-ink-high lg:w-full"
+          class="group flex w-full items-center sm:w-72 gap-4 border-l-2 border-line p-2 pl-3 text-left transition hover:bg-ink-high aria-[current=true]:border-brand aria-[current=true]:bg-ink-high lg:w-full"
           aria-current={i === 0 ? "true" : "false"}
           data-item
           data-src={it.src}
@@ -110,6 +110,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
         if (!hasSound) setSound(false);
         // A click is an explicit request to watch, so play even with reduced motion.
         v.play().catch(() => {});
+        // Phones: the list sits under the player — bring the player back into view.
+        const r = v.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) v.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
       });
     });
 

@@ -118,6 +118,13 @@ html[data-theme="light"] {
 html {
   scroll-behavior: smooth;
   background: var(--ink);
+  /* Phones: no double-tap zoom (pinch zoom still works) and no sideways page
+     scroll if something ever pokes past the edge. `clip` (not `hidden`) keeps
+     position: sticky working. */
+  touch-action: manipulation;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -125,6 +132,15 @@ body {
   color: var(--bone);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Big expanded display type: a long word (e.g. "Washington.") wraps rather
+   than pushing the page wider than the screen. */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
 }
 
 ::selection {

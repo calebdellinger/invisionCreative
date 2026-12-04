@@ -1,12 +1,12 @@
 ---
 import Shot from "./Shot.astro";
 import { FLEET } from "../../data/portfolio";
-const OFFSET = ["", "sm:mt-20", "sm:mt-8"];
+const OFFSET = ["max-sm:col-span-2 max-sm:aspect-[4/3]", "sm:mt-20", "sm:mt-8"];
 ---
-<div class="grid gap-6 sm:grid-cols-3">
+<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">
   {FLEET.map((s, i) => (
     <div class={`relative aspect-[3/4] overflow-hidden ${OFFSET[i]}`}>
-      <Shot shot={s} fill sizes="(max-width: 640px) 100vw, 33vw" />
+      <Shot shot={s} fill sizes="(max-width: 640px) 50vw, 33vw" />
     </div>
   ))}
 </div>
